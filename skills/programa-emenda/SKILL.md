@@ -53,8 +53,8 @@ mas **não** cobre o Disponibilizar.
 
 ## Passos
 
-1. **Parlamentar.** Abra `/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta` (não está no menu)
-   e pesquise pelo código.
+1. **Parlamentar.** ☰ > Gestão da Parceria > Parlamentar Estadual (ou a URL
+   `/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta`) e pesquise pelo código e ano.
    - Se der AT001: clique "Incluir" e preencha Ano, Código, Tipo, Nome → "Salvar" → IN001.
 2. **OSC.** Em Cadastro > Demais Instituições > Terceiro Setor, pesquise pelo CNPJ. Se não existir, use
    `transferegov:cadastros` **antes** de seguir. Isso evita o ER039 no passo 4.

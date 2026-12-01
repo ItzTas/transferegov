@@ -138,10 +138,14 @@ realizado(a) com sucesso!" e volta para Gerenciar Programa com Situação "Dispo
 
 ## Parlamentar Estadual
 
-- Consulta: `/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta`. **Não está no menu**: use a URL.
-  Filtros: Ano, UF, Código do Parlamentar, Tipo, Nome. Vazio dá AT001.
+- Menu: ☰ > Gestão da Parceria > Parlamentar Estadual (o item depende do perfil; se faltar, use a URL).
+  Consulta: `/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta`.
+- Filtros: Ano, UF (vem com a UF do vínculo), Código do Parlamentar, Tipo, Nome. Vazio dá AT001.
+- Tabela: Ano / UF / Código do Parlamentar / Tipo / Nome / Ações (Editar, Visualizar). O cadastro é
+  por **ano**.
 - Inclusão ("Incluir"): `/atos-prep/parlamentar-estadual/edicao`. Campos: Ano, UF (travado na UF do
-  ente), Código, Tipo (ex. "Individual"), Nome, E-mail (Opcional). Botão "Salvar".
+  ente), Código (texto livre, ex. "01", "11"), Tipo (**Individual, Bancada ou Comissão**), Nome, E-mail
+  (Opcional). Botão "Salvar".
 
 ## Terceiro Setor (OSC)
 

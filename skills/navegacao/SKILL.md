@@ -44,11 +44,15 @@ Telas, campos e URLs exatos: **`telas.md`** nesta pasta. Códigos de erro: **`er
   Demais Instituições › (Empresa ou Consorcio · **Terceiro Setor** · Pessoa Física · Autocadastro) ·
   Usuário/Perfil
 - **Programa** → Gerenciar Programa
-- Gestão da Parceria · Gestão Financeira · Execução · Administrativo
+- **Gestão da Parceria**: Parceria (propostas) · Publicação em Lote · Domicílio Bancário ·
+  **Parlamentar Estadual**
+- Gestão Financeira · Execução · Informações Gerenciais · Administrativo (Parlamentar Federal, Cadastro
+  Bancário)
 
-**Parlamentar Estadual não aparece no menu.** Vá direto pela URL:
-`/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta`. Quando um menu não mostrar o item, a URL
-direta de `telas.md` é o caminho, não um palpite.
+**O menu muda com o perfil e o vínculo.** Um item pode não aparecer para um usuário e aparecer para
+outro. Se o item não estiver no menu, use o campo "Filtrar" do topo do menu ou a URL direta de
+`telas.md` (ex. `/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta`). Se a URL também não
+abrir, o perfil não tem permissão: diga isso ao usuário.
 
 ## Regras de segurança (valem para todas as skills do plugin)
 
