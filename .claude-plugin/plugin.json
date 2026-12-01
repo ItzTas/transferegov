@@ -1,0 +1,8 @@
+{
+  "name": "transferegov",
+  "version": "0.1.0",
+  "description": "Operar a Esteira de Parcerias do Transferegov.br (emendas parlamentares estaduais) com Playwright e SEI.",
+  "author": {
+    "name": "ItzTas"
+  }
+}

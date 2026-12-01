@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "transferegov",
+  "description": "Operar a Esteira de Parcerias do Transferegov.br (emendas parlamentares estaduais) com Playwright e SEI.",
+  "owner": {
+    "name": "ItzTas"
+  },
+  "plugins": [
+    {
+      "name": "transferegov",
+      "description": "Operar a Esteira de Parcerias do Transferegov.br (emendas parlamentares estaduais) com Playwright e SEI.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
