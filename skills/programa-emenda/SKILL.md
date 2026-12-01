@@ -1,0 +1,112 @@
+---
+name: programa-emenda
+description: Use when registering a state parliamentary amendment (emenda parlamentar estadual) in Transferegov.br / Esteira de Parcerias - creating or editing a Programa for a beneficiário específico, adding a Parlamentar Estadual, Beneficiário Parlamentar, conta, GND3/GND4 values or período de propostas, or disponibilizar a programa so it starts receiving proposals.
+---
+
+# Cadastrar programa de emenda parlamentar estadual
+
+**REQUIRED BACKGROUND:** use `transferegov:navegacao` (login, regras de confirmação, `telas.md`, `erros.md`).
+
+## Visão geral
+
+Uma emenda estadual vira um **Programa** na Esteira de Parcerias, com um **Beneficiário Parlamentar**
+(a OSC que recebe). O programa só começa a receber propostas depois de **Disponibilizar**.
+
+A ordem importa porque o modal do beneficiário pesquisa duas coisas que precisam já existir:
+
+```
+Parlamentar Estadual ──┐
+                       ├──> Programa > Beneficiários e Contas > Incluir Beneficiário Parlamentar
+OSC em Terceiro Setor ─┘
+```
+
+## Passo 0: reúna os dados antes de abrir o navegador
+
+Peça ao usuário, **numa pergunta só**, o que faltar:
+
+| Dado | Exemplo (sessão de referência) |
+|---|---|
+| Código, nome e tipo do parlamentar; ano | 11, nome do deputado, Individual, 2026. Vêm da planilha/painel de emendas do usuário. Não presuma o nome a partir do código. |
+| Número da emenda | 118 |
+| CNPJ do beneficiário | CNPJ da OSC, no formato 00.000.000/0000-00 |
+| Valores: GND3 (custeio) e/ou GND4 (investimento) | GND3 R$ 190.000,00, sem GND4 |
+| Programa novo ou existente | Na referência foi **um programa novo por emenda**. |
+| Nome do programa | "2425 FOMENTO À DIFUSÃO CULTURAL - Emenda 118" |
+| Tipo de Instrumento e Parceria/Normativo | Termo de Fomento / Decreto Estadual nº 40.317-E/2026 |
+| Categoria de Despesa (tem que casar com os GND) | Custeio > Serviços. Serviços × Materiais depende do objeto da emenda: pergunte. |
+| Origem de Recurso e Valor Global | "Repasse"; Valor Global = valor da emenda (190.000,00) |
+| Objetivo, Problema(s), Público-Alvo, Resultados Esperados | Pergunte de qual processo SEI tirar. Pode não ser o mesmo dos documentos da OSC. |
+| Conta: nome da categoria, tipo, código BB Ágil, nome personalizado | "CONTA ESPECÍFICA - EMENDA 118", Bancária, código BB Ágil informado pelo usuário |
+| Período de recebimento de propostas | 01/12/2026 a 24/12/2026. Pode começar no dia do cadastro. |
+| Requisitos e tipos de anexo obrigatórios | checklist do Decreto 40.317/2026 |
+| Plano de Trabalho | Mantenha os padrões da aba, a menos que o usuário peça outra coisa. |
+
+Não invente texto de Objetivo/Problema. Leia o processo SEI indicado pelo usuário com o MCP do SEI e
+mostre o rascunho antes de usar.
+
+**Programa existente:** se o usuário pedir para usar um programa que já existe, abra-o em Gerenciar
+Programa. Se estiver "Disponibilizado", não há lápis (só detalhamento) e não dá para incluir
+beneficiário por este fluxo: pare e pergunte como seguir.
+
+Mostre o resumo completo e espere o "ok". Esse "ok" cobre as inclusões e os "Salvar Rascunho" abaixo,
+mas **não** cobre o Disponibilizar.
+
+## Passos
+
+1. **Parlamentar.** Abra `/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta` (não está no menu)
+   e pesquise pelo código.
+   - Se der AT001: clique "Incluir" e preencha Ano, Código, Tipo, Nome → "Salvar" → IN001.
+2. **OSC.** Em Cadastro > Demais Instituições > Terceiro Setor, pesquise pelo CNPJ. Se não existir, use
+   `transferegov:cadastros` **antes** de seguir. Isso evita o ER039 no passo 4.
+3. **Programa, aba Dados.** Menu ☰ > Programa > "Incluir".
+   - Preencha os campos (ver `telas.md`). "Problema(s) a ser(em) resolvido(s)" é obrigatório.
+   - "Salvar Rascunho" → IN001. **Anote o Código do Programa** (ex. `2026-00078`) e o id da URL
+     (`/programa/edicao/<id>`).
+4. **Aba Beneficiários e Contas.**
+   - "Programa Destinado a Beneficiários de Emenda Parlamentar?" → **Sim**.
+   - Categorias de Conta: "+", preencha e clique "Salvar".
+   - Período "Beneficiário de Emenda Parlamentar": data início e data fim.
+   - Beneficiários Parlamentares: "+".
+     1. Código do Parlamentar + **lupa**.
+     2. Código da Emenda.
+     3. CNPJ + **lupa**. Tem que aparecer "Beneficiário: <CNPJ> - <razão social>".
+     4. GND: preencha **só** o que a emenda tem. Deixe o outro **vazio**, nem "0,00".
+     5. "Confirmar".
+   - "Salvar Rascunho" → IN001.
+5. **Requisitos** e **Configuração de Anexos**: cadastre o que foi combinado no passo 0 e salve.
+6. **Anexos** do programa (ex. o checklist em PDF): use `transferegov:anexos-sei` se o arquivo estiver
+   no SEI. Lembre que o anexo só grava com "Salvar Rascunho".
+7. **Conferência antes de disponibilizar.**
+   - Categoria de Despesa casa com os GND? GND4 preenchido sem categoria de Investimento dá **ER148**.
+   - O total dos beneficiários bate com o valor da emenda?
+   - As datas do período estão certas?
+
+   Mostre ao usuário um resumo do programa (ou um `browser_take_screenshot` de cada aba).
+8. **Disponibilizar.** Só com confirmação **explícita e separada** do usuário para este programa.
+   - Clique "Disponibilizar" e, no AT008, "Sim".
+   - Sucesso: "(IN001) Disponibilização realizado(a) com sucesso!".
+9. **Verifique.** Em Gerenciar Programa, pesquise o código e confira a Situação "Disponibilizado".
+   - Se o período começa hoje, a tag tem que ser "Recebendo".
+   - Se começa no futuro, o esperado é a tag de recebimento não iniciado. Esse caso não foi visto:
+     confira e relate o que aparecer.
+
+   Abra o Detalhamento (olho) para conferir.
+
+## Ao terminar, informe
+
+- Código e nome do programa
+- Situação final
+- Beneficiário e valores
+- Período de propostas
+- O que ficou pendente (ex. AT018 de mandato da OSC, anexos que faltaram)
+
+## Erros comuns
+
+| Sintoma | Causa e correção |
+|---|---|
+| ER039 ao pesquisar o CNPJ | OSC fora da Esteira. Cadastre em Terceiro Setor (`transferegov:cadastros`) e pesquise de novo no mesmo modal. |
+| ER148 ao disponibilizar | GND4 informado sem categoria de Investimento. Edite o beneficiário e deixe GND4 vazio, ou marque a categoria de Investimento. |
+| Lupa do parlamentar não acha nada | Parlamentar não cadastrado, ou ano/código diferente. Volte ao passo 1. |
+| "Confirmar" do beneficiário desabilitado | Faltou clicar numa das lupas (parlamentar ou CNPJ). |
+| Sessão caiu no meio | Novo login (usuário). Abra o programa pelo código em Gerenciar Programa (lápis). Não crie outro. |
+| Programa duplicado | Antes de "Incluir", pesquise em Gerenciar Programa pelo nome ou pela emenda. |
