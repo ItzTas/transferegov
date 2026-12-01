@@ -1,0 +1,194 @@
+# Telas da Esteira de Parcerias
+
+Domínio: `https://parcerias.transferegov.sistema.gov.br`. Rótulos exatos como aparecem na versão
+2.39.2 (dezembro de 2026). Fonte: gravação de uma sessão real de cadastro. Quando algo não foi visto,
+está marcado como **não visto**. Nesse caso, use `browser_snapshot` e não presuma.
+
+Layout comum: ☰ abre o menu lateral; avatar (canto superior direito) troca o vínculo; à direita do
+breadcrumb ficam o relógio da sessão e a unidade ativa; rodapé fixo com "Voltar" à esquerda e os botões
+de ação à direita.
+
+## Índice
+
+1. [Home](#home)
+2. [Gerenciar Programa](#gerenciar-programa)
+3. [Programa: aba Dados](#programa-aba-dados)
+4. [Programa: aba Beneficiários e Contas](#programa-aba-beneficiarios-e-contas)
+5. [Programa: abas Plano de Trabalho, Requisitos, Configuração de Anexos](#programa-demais-abas)
+6. [Detalhamento do Programa](#detalhamento-do-programa)
+7. [Parlamentar Estadual](#parlamentar-estadual)
+8. [Terceiro Setor (OSC)](#terceiro-setor-osc)
+9. [Ente Estadual e usuários](#ente-estadual-e-usuarios)
+10. [Modal Anexo e limites de arquivo](#modal-anexo-e-limites-de-arquivo)
+
+## Home
+
+- `/ep-atos-prep-web/home`. Título "Gestão de Parcerias", subtítulo "Atos Preparatórios".
+- Logado: cartão com a unidade, "Você esta logado com este vínculo." e "Seus Vínculos".
+- Deslogado: botão "Entrar com gov.br". O login do gov.br oferece CPF + senha, banco, QR code e
+  certificado digital, e pode pedir verificação em duas etapas.
+
+## Gerenciar Programa
+
+- `/ep-atos-prep-web/atos-prep/programa/consulta` (menu ☰ > Programa). Botão "Incluir".
+- Filtros (todos opcionais): Código do Programa (`0000-00000`), Ente Repassador/Concedente (busca + lupa),
+  Ano, Situação, Nome do Programa, Tipo de Instrumento, Parceria/Normativo, Categoria de Despesa,
+  Proposta Recebida em Sistema Externo?, Tags ("Recebimento de Propostas Não Iniciado" / "Recebendo
+  Propostas"). Botões "Limpar", "Pesquisar".
+- Tabela: Código do Programa (+ tag "Recebendo", "Encerrado", "Integração"), Nome do Programa, Ente
+  Repassador / Concedente, Situação ("Em Elaboração", "Disponibilizado"), Ações (lápis = editar, só "Em
+  Elaboração"; olho = detalhamento).
+
+## Programa: aba Dados
+
+- Inclusão: `/atos-prep/programa/edicao`. Depois de salvar: `/atos-prep/programa/edicao/<id>`.
+- Na edição há cabeçalho com Programa (código - nome), Repassador/Concedente, Situação e o período de
+  "Beneficiário Parlamentar".
+- Abas: Dados | Beneficiários e Contas | Plano de Trabalho | Requisitos | Configuração de Anexos.
+
+| Campo | Tipo | Observação |
+|---|---|---|
+| Código do Programa | leitura | Gerado ao salvar (ex. `2026-00078`). |
+| Ente Superior / Ente Repassador/Concedente | leitura | Vêm do vínculo ativo. |
+| Nome Fantasia do Programa | texto | Ex. visto: "2425 FOMENTO À DIFUSÃO CULTURAL - Emenda 118". |
+| Ano | texto | Pré-preenchido com o ano corrente. |
+| Tipo de Instrumento | select pesquisável | Ex.: "Termo de Fomento". Outras opções não vistas. |
+| Parceria/Normativo | select | Ex.: "Termo de Fomento / Decreto Estadual nº 40.317-E, de 24 de março de 2026". Preenche "Categoria" sozinho ("Transferências Discricionárias Voluntárias"). |
+| Categoria de Despesa | checkboxes | Custeio: Materiais, Serviços, Serviços de Reforma. Investimento: Equipamentos, Obra, Serviços de Engenharia. **Precisa casar com os GND dos beneficiários** (ver ER148). |
+| Origem de Recurso | select com checkbox | "Repasse", "Terceiros - Nacional", "Terceiros - Internacional". |
+| Valor Global do Programa (Opcional) | número | |
+| Norma | busca + lupa + "+" | Mínimo 3 caracteres. Sem resultado mostra "Não encontrado". A norma associada aparece abaixo, com lixeira. Na sessão de referência foi associada "BENEFICIÁRIO ESPECÍFICO EMENDA PARLAMENTAR"; o clique exato **não foi visto** (provavelmente o "+"). |
+| Unidade Gestora (Opcional) | texto + "+" | |
+| "O recebimento de propostas será realizado em sistema externo?" | radio | Padrão Não. Com Sim, exige o Link do Sistema Externo. |
+| Objetivo do Programa | textarea (5000) | |
+| Problema(s) a ser(em) resolvido(s) | textarea (5000) | **Obrigatório.** |
+| Público-Alvo | toggle + textarea | Ex.: "População do Estado de Roraima". |
+| Resultados Esperados | toggle + textarea | |
+| Indicadores do Programa (Opcional) | tabela + "+" | |
+| Tipo de Projeto (Opcional) | radio | "É um Projeto Estruturante e/ou Calamidade?" padrão Não. |
+| Anexos (Opcional) | tabela + "+" | Abre o [modal Anexo](#modal-anexo-e-limites-de-arquivo). |
+
+Botões: na inclusão, "Salvar Rascunho"; na edição, "Salvar Rascunho" e "Disponibilizar".
+
+## Programa: aba Beneficiários e Contas
+
+- "Programa Destinado a Beneficiários de Emenda Parlamentar?" radio, padrão **Não**. Para emenda,
+  marque **Sim**. Isso troca o conteúdo da aba.
+- **Categorias de Conta**: "+" abre o modal "Informações sobre Abertura de Conta":
+  - Nome Categoria (texto; ex. "CONTA ESPECÍFICA - EMENDA 118")
+  - Tipo de Conta (select; ex. "Bancária")
+  - Descrição (Opcional, 200 caracteres)
+  - Código do Programa BB Ágil (Opcional; "Preenchimento obrigatório para Programas que trabalham com o
+    Banco do Brasil")
+  - Nome Personalizado da Conta (Opcional)
+  - Botão "Salvar"
+- **Período para Recebimento de Propostas** → "Beneficiário de Emenda Parlamentar": data início "à" data
+  fim (date pickers).
+- **Beneficiários Parlamentares**: "+" abre o modal "Incluir Beneficiário Parlamentar":
+  1. Código do Parlamentar + **lupa** → carrega Nome, UF, Tipo da Emenda. O parlamentar precisa existir
+     em [Parlamentar Estadual](#parlamentar-estadual).
+  2. Código da Emenda (texto).
+  3. CNPJ (máscara `00.000.000/0000-00`) + **lupa** → vira "Beneficiário: <CNPJ> - <razão social>". Se
+     der ER039, a OSC não está cadastrada (ver [Terceiro Setor](#terceiro-setor-osc)).
+  4. "Valores GND do Beneficiário Parlamentar": GND3 - Custeio (R$) e GND4 - Investimento (R$), ambos
+     opcionais; Valor Total é calculado. Preencha **só** o GND que a emenda tem e deixe o outro vazio.
+  5. "Confirmar" (só habilita com parlamentar + CNPJ válidos).
+- Tabela: Beneficiário / Emenda Parlamentar / Tipo Emenda / GND (R$) / Valor Total (R$) / Ações (lápis,
+  olho, lixeira), com total no rodapé.
+- **Anexos (Opcional)**: mesma tabela e mesmo modal da aba Dados.
+
+## Programa: demais abas
+
+**Plano de Trabalho** (nada foi alterado na sessão de referência):
+- "Dispensar envio do plano de trabalho para a seleção das parcerias?" (Não)
+- "Existem Metas Padrão a serem cadastradas na parceria?" (Não)
+- "Exigir Datas Específicas no Plano de Trabalho?" (Sim)
+- "Permite cadastro de metas pelo proponente?" (Sim, desabilitado)
+
+**Requisitos**: três blocos, cada um com Descrição + "+":
+- "Condicionantes para Recepção de Recursos (Opcional)", com checkbox "Cláusula Suspensiva"
+- "Habilitação (Opcional)"
+- "Regularidade (Opcional)", com "Utilizar o CAUC no processo de habilitação das parcerias?"
+
+Ex. usado: condicionante "Atendimento à lista de documentos necessários do Decreto nº 40.317/2026", sem
+cláusula suspensiva.
+
+**Configuração de Anexos**:
+- "Permitir inclusão de anexos do tipo 'Outros'?" (Sim)
+- "Tipos de Anexo": Tipo (texto) + Funcionalidade (select) + "+"
+- Funcionalidades vistas: Análise Relatório de Execução, Análises, Dados, Instrumento, Intervenções,
+  Outros, Plano de Trabalho, Publicações, Relatório de Execução, Subrogação
+- A tabela tem a coluna "Obrigatório" (checkbox)
+- Ex. usado:
+
+  | Tipo | Funcionalidade | Obrigatório |
+  |---|---|---|
+  | "Check List do Decreto nº 40.317/2026" | Dados | sim |
+  | "Projeto Específico" | Plano de Trabalho | sim |
+  | "Cotações Específicas" | Plano de Trabalho | sim |
+
+**Disponibilizar** (rodapé): mostra o AT008 (irreversível). Sucesso: "(IN001) Disponibilização
+realizado(a) com sucesso!" e volta para Gerenciar Programa com Situação "Disponibilizado" e tag
+"Recebendo".
+
+## Detalhamento do Programa
+
+- `/atos-prep/programa/detalhamento/<id>` (olho na consulta). Somente leitura, mesmas 5 abas. Use para
+  conferir o resultado final.
+
+## Parlamentar Estadual
+
+- Consulta: `/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta`. **Não está no menu**: use a URL.
+  Filtros: Ano, UF, Código do Parlamentar, Tipo, Nome. Vazio dá AT001.
+- Inclusão ("Incluir"): `/atos-prep/parlamentar-estadual/edicao`. Campos: Ano, UF (travado na UF do
+  ente), Código, Tipo (ex. "Individual"), Nome, E-mail (Opcional). Botão "Salvar".
+
+## Terceiro Setor (OSC)
+
+- Menu: Cadastro > Demais Instituições > Terceiro Setor. Consulta:
+  `/ep-cadastro-web/cadastro/terceiro-setor/consulta`; inclusão `/terceiro-setor/edicao`; edição
+  `/terceiro-setor/edicao/<id>`.
+- Consulta: filtros CNPJ do Terceiro Setor, Nome, Situação do Cadastro, UF, Município, Áreas de Atuação.
+  Botão "Incluir".
+- Inclusão. O passo de digitar o CNPJ **não foi visto**; depois dele, os dados da Receita aparecem
+  preenchidos (CNAE, endereço). Campos a preencher:
+  - Complemento: Telefone, E-mail, Telefone Adicional (Opcional), E-mail Adicional (Opcional)
+  - Área de Atuação: select com busca e múltipla seleção (ex. "08 - Cultura" / "08.2 - Difusão
+    Cultural") + "+"
+  - **Objeto do Estatuto Social** (obrigatório, 4000 caracteres)
+  - Anexos: Anexo + Tipo do Anexo (Opcional) + "Incluir"
+  - "Salvar" → IN001
+- A edição tem as abas Dados Básicos / Usuários / Mandatos / Histórico. O representante da OSC aparece
+  em Usuários com vínculo "Pendente".
+
+## Ente Estadual e usuários
+
+- Consulta: `/ep-cadastro-web/cadastro/ente-estadual/consulta` (filtro UF; resultado em árvore, com o
+  Estado e as secretarias). Edição: `/ente-estadual/edicao/<id>`, com abas Dados Básicos / Usuários /
+  Mandatos / Histórico.
+- Aba Usuários → "+" → modal "Inclusão de Usuário". Como o CPF é informado antes do modal **não foi
+  visto**. Campos do modal:
+  - Cargo/Função
+  - E-mail Institucional (obrigatório)
+  - Telefone Institucional (máscara `(99) 99999-9999`)
+  - Perfil (select com busca) + "+"
+  - Perfis Restritos (Perfil + Número do Processo SEI + Ofício)
+- Perfis vistos:
+  - "Gestor Repassador - Atos Preparatórios - Nível 1 ( Intermediária )"
+  - "Gestor Recebedor - Atos Preparatórios - Nível 1 ( Intermediária )"
+  - "Cadastrador de Ente Estadual/Distrital..."
+- "Confirmar" abre um diálogo com os vínculos ativos do usuário → "Confirmar" → IN001.
+
+## Modal Anexo e limites de arquivo
+
+- Campos: Anexo (upload "Selecione os arquivos") e Descrição (Opcional). Botões "Cancelar"/"Confirmar".
+- Na tabela, "Data e Hora" mostra "Será gerado após salvar": o anexo só grava com o "Salvar Rascunho" do
+  programa.
+- Limites mostrados na tela:
+
+  | Tipo | Programa | Terceiro Setor |
+  |---|---|---|
+  | Planilhas | 60 MB | 60 MB |
+  | Documentos | 60 MB | 60 MB |
+  | Imagens | **1 MB** | **1 MB** |
+  | Vídeos | 60 MB | (não aparece) |
