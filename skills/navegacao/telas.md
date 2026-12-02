@@ -171,6 +171,13 @@ realizado(a) com sucesso!" e volta para Gerenciar Programa com Situação "Dispo
 - Inclusão ("Incluir"): `/atos-prep/parlamentar-estadual/edicao`. Campos: Ano, UF (travado na UF do
   ente), Código (texto livre, ex. "01", "11"), Tipo (**Individual, Bancada ou Comissão**), Nome, E-mail
   (Opcional). Botão "Salvar".
+- Edição (botão "Editar" na lista): `/atos-prep/parlamentar-estadual/edicao/<id>`, título "Editar Parlamentar
+  Estadual", abas **Dados | Histórico**. **Editáveis:** Ano, Código, Nome, E-mail. **Travados:** UF e Tipo
+  (treinamento 2.39.2, tela aberta sem salvar). Rodapé "Voltar", "Salvar".
+- **Não existe excluir** parlamentar estadual: nenhum botão na lista ou na edição, e nenhum perfil do
+  catálogo tem essa operação (`perfis.md`). Registro errado se corrige pelo "Editar"; com Tipo errado, o
+  Tipo não muda: só o suporte do Transferegov pode remover. Se a edição é bloqueada quando já existe
+  emenda/beneficiário ligado ao parlamentar: **não visto**.
 
 ## Terceiro Setor (OSC)
 
