@@ -172,12 +172,16 @@ realizado(a) com sucesso!" e volta para Gerenciar Programa com Situação "Dispo
   ente), Código (texto livre, ex. "01", "11"), Tipo (**Individual, Bancada ou Comissão**), Nome, E-mail
   (Opcional). Botão "Salvar".
 - Edição (botão "Editar" na lista): `/atos-prep/parlamentar-estadual/edicao/<id>`, título "Editar Parlamentar
-  Estadual", abas **Dados | Histórico**. **Editáveis:** Ano, Código, Nome, E-mail. **Travados:** UF e Tipo
-  (treinamento 2.39.2, tela aberta sem salvar). Rodapé "Voltar", "Salvar".
+  Estadual", abas **Dados | Histórico**. **Só Nome e E-mail são editáveis.** Ano e Código são `readonly`
+  e UF e Tipo `disabled`, sempre, com ou sem emenda ligada (treinamento 2.39.2, testado salvando). Atenção:
+  o snapshot do Playwright não mostra `readonly`, então Ano e Código parecem editáveis; `browser_type`
+  neles dá timeout ("element is not editable"). Rodapé "Voltar", "Salvar" ("(IN001) Alteração
+  realizado(a) com sucesso!").
+- Com emenda já ligada (beneficiário parlamentar num programa), a edição do Nome é aceita normalmente e
+  não há aviso.
 - **Não existe excluir** parlamentar estadual: nenhum botão na lista ou na edição, e nenhum perfil do
-  catálogo tem essa operação (`perfis.md`). Registro errado se corrige pelo "Editar"; com Tipo errado, o
-  Tipo não muda: só o suporte do Transferegov pode remover. Se a edição é bloqueada quando já existe
-  emenda/beneficiário ligado ao parlamentar: **não visto**.
+  catálogo tem essa operação (`perfis.md`). Ano, Código, Tipo ou UF errados **não se corrigem**: cadastre
+  um novo registro certo e peça ao suporte do Transferegov a remoção do errado.
 
 ## Terceiro Setor (OSC)
 
