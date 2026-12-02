@@ -1,0 +1,108 @@
+---
+name: proposta
+description: Use when a recebedor/proponente (OSC, município, ente) must create, fill, fix or send a proposal in Transferegov.br / Esteira de Parcerias - "Incluir Proposta", Dados Básicos, Participantes, Plano de Trabalho (metas, etapas, itens, cronograma de desembolso), Classificação de Despesa, Dados Bancários, "Enviar para Análise", "Estornar Envio", ER001/ER102, or a parceria stuck "Em Elaboração".
+---
+
+# Incluir e enviar proposta (recebedor)
+
+**REQUIRED BACKGROUND:** use `transferegov:navegacao` (login, regras de confirmação, `erros.md`). Telas
+e campos desta fase: **`telas.md`** nesta pasta.
+
+## Visão geral
+
+Quem faz é o **recebedor/proponente** (na emenda estadual, a OSC beneficiária), com o perfil "Gestor
+Recebedor - Atos Preparatórios - Nível 1" no vínculo dele. O repassador não tem "Incluir Proposta".
+
+```
+Em Elaboração ──Enviar para Análise──> Em Análise ──> Aprovada / Rejeitada ──> Assinada
+  (esta skill)    (Estornar Envio volta, antes        (repassador)
+                   de o repassador começar)            ──> Em Captação ──> Em Execução ──> Em Prestação de Contas
+```
+
+O programa precisa estar "Disponibilizado" com a tag "Recebendo" (skill `transferegov:programa-emenda`).
+
+Os passos 1 a 4, 7, 8 e 9 foram testados no treinamento (2.39.2), inclusive o envio e o estorno. Plano de
+Trabalho e Dados Bancários (passos 5 e 6) vêm só do manual de 2024: confira cada tela com
+`browser_snapshot`. Os programas de emenda com plano de trabalho provavelmente terão essas abas: é a parte
+de maior risco.
+
+## Passo 0: reúna os dados
+
+Peça, **numa pergunta só**, o que faltar:
+
+| Dado | Observação |
+|---|---|
+| Vínculo (recebedor) e programa (código) | O usuário logado precisa ter vínculo com o recebedor. |
+| Nome da Parceria, Norma, Normas Adicionais | |
+| Categoria(s) de Despesa e Valor Total | Na emenda, conferir com os GND e o valor do beneficiário no programa. |
+| Objeto, Problemas, Relação com o programa, Interesses recíprocos | Não invente. Tire do plano de trabalho ou projeto da entidade: PDF local que o usuário indicar, ou processo SEI se ele tiver acesso. Mostre o rascunho. Avise que o **objeto não muda depois de assinado**. |
+| Público-Alvo, Resultados Esperados e valores dos indicadores | |
+| Anexos e o Tipo de Anexo de cada um | Caminhos absolutos dos arquivos no disco, ou do SEI (`transferegov:anexos-sei`). Leia cada PDF: certidão vencida ou documento pessoal → pare e pergunte. Confira se cobre **todos** os tipos "(obrigatório)" do programa. |
+| Participantes | Normalmente nenhum. |
+| Plano de Trabalho, se não dispensado | Modo (Meses/Dias/Datas), metas, etapas, itens (unidade, ocorrência, valor unitário, quantidade, Classificação de Despesa), prazo de captação, desembolso. |
+| Banco e agência | Se houver aba Dados Bancários. |
+
+**Dados abertos:** nada de RG, CPF, comprovante de residência ou outro documento pessoal nos anexos.
+Isso vai no Módulo Cadastro. Se o usuário mandar anexar, avise e pergunte.
+
+Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envio.
+
+## Passos
+
+1. **Login e vínculo.** Login pelo usuário (`transferegov:navegacao`). Confira que a unidade ativa é a do
+   recebedor.
+2. **Leia o programa.** ☰ > Programa, pesquise o código, olho → Detalhamento. Anote: categorias
+   autorizadas, anexos "Obrigatório" (Configuração de Anexos), se o Plano de Trabalho é dispensado,
+   metas padrão, requisitos.
+3. **Evite duplicata.** ☰ > Gestão da Parceria > Parceria (`/ep-atos-prep-web/atos-prep/proposta/consulta`),
+   pesquise pelo programa ou nome. Se já existir em "Em Elaboração", continue nela.
+4. **Incluir Proposta > Dados Básicos.**
+   - Escolha primeiro **Ente Repassador/Concedente**, depois **Programa**: o resto do formulário muda
+     com o programa.
+   - Categoria de Despesa: clique no **rótulo** do checkbox, não na caixa.
+   - Público-Alvo, Resultados Esperados e Anexos usam "Adicionar" (modais em `telas.md`). Anexo:
+     "Selecione os arquivos" + `browser_file_upload` com caminho absoluto, Tipo de Anexo, Descrição,
+     "Confirmar".
+   - "Salvar Rascunho" → "(IN001) Inclusão realizado(a) com sucesso!". **Anote o código da parceria e o
+     `<id>`** da URL `/atos-prep/proposta/edicao/<id>`: a consulta do recebedor só tem "Visualizar".
+   - Sessão de ~20 min: salve a cada bloco.
+   - Participantes (sub-aba): só se o passo 0 pediu.
+5. **Plano de Trabalho** (só se a aba existir; manual):
+   - Metas e Etapas: modo de elaboração → "Adicionar Meta" → "+" verde na meta (etapa) → "+" na etapa
+     (item).
+   - Classificação de Despesa do item: lupa, por nome ou código. Códigos: `transferegov:listas`. Se
+     Custeio (33) ou Investimento (44) não aparece, o programa não autorizou.
+   - Cronogramas: prazo de captação e desembolso, "Adicionar".
+6. **Dados Bancários** (só se a aba existir; manual): lápis em **cada** categoria de conta → Banco, Agência
+   → "Salvar".
+7. **Conferência.** "Salvar Rascunho" e mostre um resumo (valores, categorias, anexos obrigatórios,
+   totais do plano).
+8. **Enviar para Análise.** O sistema **não pede confirmação**: o clique já envia. Por isso, antes de
+   clicar, peça confirmação **explícita e separada** para esta parceria ("Confirma enviar a parceria
+   2026-XXXXXXXX, R$ X, para análise?"). "Pode enviar" dado no começo da tarefa não vale.
+   - Pendências aparecem todas juntas (ER001, ER164, ER102): corrija, salve, peça confirmação de novo e
+     reenvie.
+   - Sucesso: IN001 e Situação "Em Análise (Proposta Enviada para Análise)", botão "Estornar Envio".
+9. **Estornar Envio** (se precisar corrigir): também sem diálogo do sistema, então peça confirmação antes.
+   Volta para "Em Elaboração". Só funciona antes de o repassador iniciar a análise.
+
+## Ao terminar, informe
+
+- Código e nome da parceria, programa
+- Situação final ("Em Elaboração" ou "Em Análise")
+- Valor e categorias
+- Anexos enviados
+- Pendências e telas que divergiram do manual
+
+## Erros comuns
+
+| Sintoma | Causa e correção |
+|---|---|
+| Programa não aparece no combobox | Programa sem tag "Recebendo", fora do período, ou vínculo errado. Confira o vínculo e o programa. |
+| Checkbox de Categoria não marca | Clique no rótulo (`label[for=...]`). Nunca force com JS. |
+| Categoria ou classificação faltando | O programa não autorizou. Pare e fale com o usuário; não troque por outra. |
+| ER001 no envio | Campo obrigatório vazio (ex. "Público-Alvo obrigatório(a).") ou anexo obrigatório faltando. Preencha o item citado. |
+| ER164 no envio | Falta o anexo do tipo citado, na aba citada. Anexe com esse Tipo de Anexo. |
+| ER102 no envio | Meta acima do percentual da meta padrão. Ajuste os valores. |
+| Plano de Trabalho sumiu | O programa dispensa o plano: normal, siga sem ele. |
+| Sessão caiu | Novo login (usuário). Abra `/atos-prep/proposta/edicao/<id>`; não inclua outra. |
