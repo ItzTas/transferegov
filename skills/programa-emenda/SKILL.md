@@ -26,7 +26,7 @@ Peça ao usuário, **numa pergunta só**, o que faltar:
 
 | Dado | Exemplo (sessão de referência) |
 |---|---|
-| Código, nome e tipo do parlamentar; ano | 11, nome do deputado, Individual, 2026. Vêm da planilha/painel de emendas do usuário. Não presuma o nome a partir do código. |
+| Código, nome e tipo do parlamentar; ano | 11, nome do deputado, Individual, 2026. Vêm da planilha/painel de emendas do usuário. Não presuma o nome a partir do código. Em RR (emendas de 2026), o código é a **linha do parlamentar na tabela de emendas** (Indicação × Ind./Col. Impositiva × Col. Não Impositiva), sem contar a linha da comissão; a Comissão de Orçamento, Fiscalização Financeira, Tributação e Controle é sempre **100**, Tipo **Comissão** (autora das emendas coletivas). **Não** use a ordem alfabética de uma lista "INDICAÇÃO" com todos os deputados: ela inclui quem não tem emenda e dá códigos errados. Confirme com o usuário de qual tabela vem o código antes de cadastrar. |
 | Número da emenda | 118 |
 | CNPJ do beneficiário | CNPJ da OSC, no formato 00.000.000/0000-00 |
 | Valores: GND3 (custeio) e/ou GND4 (investimento) | GND3 R$ 190.000,00, sem GND4 |
@@ -49,8 +49,10 @@ Programa. Se estiver "Disponibilizado" e tiver lápis, a edição só tem "Salva
 público: confirme cada mudança com o usuário. Sem lápis, confira se o vínculo ativo é o da unidade dona
 do programa (`navegacao/telas.md`); se for e mesmo assim faltar o lápis, pare e pergunte como seguir.
 
-Mostre o resumo completo e espere o "ok". Esse "ok" cobre as inclusões e os "Salvar Rascunho" abaixo,
-mas **não** cobre o Disponibilizar.
+Mostre o resumo completo e espere o "ok". Esse "ok" aprova o conteúdo das inclusões e dos "Salvar
+Rascunho" abaixo; o jeito de confirmar cada gravação segue o modo de confirmação de
+`transferegov:navegacao` (parlamentar estadual é sempre item por item). O "ok" **não** cobre o
+Disponibilizar.
 
 ## Passos
 
