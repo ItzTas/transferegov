@@ -10,6 +10,7 @@ parceria, do programa de emenda parlamentar estadual até o relatório de execu�
 | `transferegov:programa-emenda` | Programa de emenda, do parlamentar até o Disponibilizar (repassador). |
 | `transferegov:cadastros` | Cadastro de OSC em Terceiro Setor (resolve o ER039) e de usuário num ente estadual. |
 | `transferegov:proposta` | Incluir e enviar a proposta (recebedor). |
+| `transferegov:analise-proposta` | Analisar a proposta recebida: iniciar, parecer, complementação, conclusão (repassador). |
 | `transferegov:readequacao` | Readequação do plano de trabalho (pedido e análise) e intervenção/ID Obrasgov. |
 | `transferegov:gestao-financeira` | Extrato, classificação de ingresso, ordenadores de despesa e OPP. |
 | `transferegov:relatorio-execucao` | Relatório de Execução (envio pelo proponente e análise pelo concedente). |
