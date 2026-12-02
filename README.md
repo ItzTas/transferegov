@@ -1,20 +1,30 @@
 # transferegov
 
 Plugin do Claude Code para operar a Esteira de Parcerias do Transferegov.br
-(`parcerias.transferegov.sistema.gov.br`) pelo navegador, com o Playwright. O foco é a emenda
-parlamentar estadual: cadastrar o programa, o parlamentar e o beneficiário, e disponibilizar o programa
-para receber propostas.
+(`parcerias.transferegov.sistema.gov.br`) pelo navegador, com o Playwright. Cobre o ciclo de uma
+parceria, do programa de emenda parlamentar estadual até o relatório de execução.
 
 | Skill | Para que serve |
 |---|---|
-| `transferegov:navegacao` | Login gov.br, menus, URLs, códigos de erro e as regras de quando pedir confirmação. As outras skills partem desta. |
-| `transferegov:programa-emenda` | Fluxo completo da emenda, do parlamentar até o Disponibilizar. |
+| `transferegov:navegacao` | Login gov.br, menus, URLs, ambiente de treinamento, códigos de mensagem e as regras de quando pedir confirmação. As outras skills partem desta. |
+| `transferegov:programa-emenda` | Programa de emenda, do parlamentar até o Disponibilizar (repassador). |
 | `transferegov:cadastros` | Cadastro de OSC em Terceiro Setor (resolve o ER039) e de usuário num ente estadual. |
+| `transferegov:proposta` | Incluir e enviar a proposta (recebedor). |
+| `transferegov:readequacao` | Readequação do plano de trabalho (pedido e análise) e intervenção/ID Obrasgov. |
+| `transferegov:gestao-financeira` | Extrato, classificação de ingresso, ordenadores de despesa e OPP. |
+| `transferegov:relatorio-execucao` | Relatório de Execução (envio pelo proponente e análise pelo concedente). |
+| `transferegov:listas` | Classificação da despesa (3.669 códigos), unidades de medida e modelos de declaração. |
 | `transferegov:anexos-sei` | Escolher documentos de um processo SEI e anexá-los no Transferegov. |
 
-As telas e mensagens descritas vêm de uma sessão real de cadastro na versão 2.39.2 do sistema, em
-dezembro de 2026. O que não apareceu na gravação está marcado como "não visto" em
-`skills/navegacao/telas.md`. Se o sistema mudar, é esse arquivo que precisa de revisão.
+As telas vêm de três fontes, e cada arquivo diz de qual veio cada informação:
+
+- uma sessão real de cadastro na versão 2.39.2 (dezembro de 2026);
+- o ambiente de treinamento do Transferegov, na mesma versão;
+- os [manuais oficiais da Gestão de Parcerias](https://www.gov.br/transferegov/pt-br/manuais/transferegov/gestao-de-parcerias),
+  com prints de versões de 2024 e 2025.
+
+O que nenhuma fonte mostrou está marcado como "não visto". Quando o sistema mudar, os arquivos
+`telas.md` de cada skill são os que precisam de revisão.
 
 ## Requisitos
 
@@ -25,8 +35,12 @@ dezembro de 2026. O que não apareceu na gravação está marcado como "não vis
 
 ## Segurança
 
-O Claude pede confirmação antes da primeira gravação de cada tarefa e, à parte, antes de qualquer
-Disponibilizar. Disponibilizar não tem volta: o programa fica público no Acesso Livre.
+O Claude pede confirmação antes da primeira gravação de cada tarefa. Pede de novo, à parte, antes de
+cada ação que publica, tramita ou movimenta dinheiro: Disponibilizar, Enviar para Análise, Concluir
+Análise, Enviar ao Obrasgov e autorizar OPP. Várias dessas ações não têm volta.
+
+Para ensaiar um fluxo sem risco, use o ambiente de treinamento do Transferegov; a skill `navegacao`
+explica como.
 
 ## Instalação
 
@@ -37,4 +51,4 @@ Este repositório é ao mesmo tempo o plugin e o marketplace dele. Num checkout 
 /plugin install transferegov@transferegov
 ```
 
-Pelo GitHub, troque o caminho por `ItzTas/transferegov`.
+Pelo GitHub, troque o caminho por `ItzTas/transferegov-skills`.
