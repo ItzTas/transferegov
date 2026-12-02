@@ -67,14 +67,20 @@ Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envi
      `<id>`** da URL `/atos-prep/proposta/edicao/<id>`: a consulta do recebedor só tem "Visualizar".
    - Sessão de ~20 min: salve a cada bloco.
    - Participantes (sub-aba): só se o passo 0 pediu.
-5. **Plano de Trabalho** (só se a aba existir; manual):
-   - Metas e Etapas: modo de elaboração → "Adicionar Meta" → "+" verde na meta (etapa) → "+" na etapa
-     (item).
-   - Classificação de Despesa do item: lupa, por nome ou código. Códigos: `transferegov:listas`. Se
-     Custeio (33) ou Investimento (44) não aparece, o programa não autorizou.
-   - Cronogramas: prazo de captação e desembolso, "Adicionar".
-6. **Dados Bancários** (só se a aba existir; manual): lápis em **cada** categoria de conta → Banco, Agência
-   → "Salvar".
+5. **Plano de Trabalho.** Pode vir em dois momentos: junto com a proposta (manual de 2024) ou **depois
+   de a proposta ser aprovada** (visto no treinamento: situação "Proposta Aprovada e Plano de Trabalho
+   Enviado para Elaboração"). No segundo caso, aba Plano de Trabalho > "Iniciar Elaboração Plano de
+   Trabalho" (situação: "Plano de Trabalho em Elaboração"). Telas em `telas.md`.
+   - Metas e Etapas: modo (Datas Específicas, Meses, Dias); metas padrão já vêm listadas, com a alocação
+     máxima no rótulo (ex. "Meta obrigatória. Alocação máxima permitida: 20%."). "Incluir Etapa" na
+     meta, "Incluir Item" na etapa.
+   - Classificação de Despesa do item: busca **digitando devagar** (`slowly`), por nome; escolha a
+     opção pelo papel (`role=option[name=/^33903606/]`), porque a lista se redesenha a cada tecla.
+     Códigos: `transferegov:listas`.
+   - Cronogramas e Quadro Resumo: confira Valor Total, Planejamento de Gastos e Saldo a Registrar.
+   - Rodapé: "Estornar Início", "Salvar", "Enviar para Análise" (mesma regra de confirmação do passo 8).
+6. **Dados Bancários:** tabela por categoria de conta (ex. "Movimentação"), com coluna OPP e botão
+   "Edição Simples" para informar banco e agência.
 7. **Conferência.** "Salvar Rascunho" e mostre um resumo (valores, categorias, anexos obrigatórios,
    totais do plano).
 8. **Enviar para Análise.** O sistema **não pede confirmação**: o clique já envia. Por isso, antes de

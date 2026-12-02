@@ -137,8 +137,36 @@ Unidade de Medida / Valor, com checkbox; o campo Valor só habilita depois de ma
 
 ## Plano de Trabalho
 
-**Tudo daqui em diante é (manual, v1.34). Não visto no treinamento.** A aba só existe se o programa não
-dispensa o plano.
+### Visto no treinamento 2.39.2 (plano depois da aprovação da proposta)
+
+- Aba Plano de Trabalho, sub-abas **Metas e Etapas | Cronogramas | Quadro Resumo**. Antes de começar,
+  só leitura e o botão **"Iniciar Elaboração Plano de Trabalho"** (IN001; situação "Em Análise (Proposta
+  Aprovada e Plano de Trabalho em Elaboração)"). Rodapé em elaboração: "Voltar", "Estornar Início",
+  "Salvar", "Enviar para Análise".
+- Metas e Etapas: radio "Datas Específicas" | "Meses" | "Dias"; bloco "Produto Principal"; botões
+  "Incluir Meta", "Contrair todos". Tabela Código / Nome / Período / Recurso Alocado / Valor / Ações.
+  Meta padrão vem pronta, com "Excluir Meta" desabilitado e o aviso "Meta obrigatória. Alocação máxima
+  permitida: 20%." no Recurso Alocado. Ações da meta: "Incluir Etapa", "Editar Meta", "Detalhar Meta",
+  "Excluir Meta".
+- Modal **"Inclusão de Etapa"**: cabeçalho Meta / Período de Execução / Total da Meta; Nome da Etapa;
+  Período de Execução (dois campos de data `DD/MM/AAAA` com "Mostrar Calendário", no modo Datas
+  Específicas); Descrição da Etapa; Anexos (Opcional); "Cancelar", "Confirmar". Na etapa: "Incluir Item".
+- Modal **"Inclusão de Item"**: cabeçalho Etapa / Período / Total da Etapa; Nome do Item; Descrição do
+  Item; Unidade de Medida (combobox com o **nome** da unidade, ex. "UNIDADE", 81 opções); Ocorrência;
+  Valor Unitário (`R$ 0,0000`); Quantidade (`0,0000`); Total (calculado); Classificação de Despesa (tag
+  da categoria, ex. "Custeio", + busca "Digite ao menos 3 caracteres para pesquisar"; opções no formato
+  "339036 - OUTROS SERVIÇOS DE TERCEIROS - PESSOA FÍSICA" e "33903606 - ... => SERVIÇOS TÉCNICOS
+  PROFISSIONAIS", 6 e 8 dígitos; depois de escolher, o campo trava e aparece "Excluir").
+  Sem classificação: "Campo obrigatório" + ER013.
+- Cronogramas: Valor Total da Parceria, Planejamento de Gastos, Saldo a Registrar, Período de Execução,
+  "Regra de Contrapartida" (combobox); "Cronograma de Desembolso na Execução da Parceria": Referência
+  (`00/0000`), Origem do Recurso, Valor (R$), "Adicionar"; tabela Referência / Origem do Recurso / Valor
+  (R$) / % da Proposta / Ações; "Valor Total por Origem de Recurso".
+- Dados Bancários: tabela Categoria da Conta / Banco / Agência / Conta / Data da Última Atualização /
+  Situação / OPP / Ações ("Edição Simples"); "Contas Bancárias Arquivadas".
+- O "Enviar para Análise" do plano **não foi testado**.
+
+### Do manual (v1.34), para o que não foi visto
 
 Sub-abas **Metas e Etapas** | **Cronogramas**.
 

@@ -42,12 +42,15 @@ grep -P '^4490' classificacao-despesa.tsv                 # investimento, aplica
   GND 5 e 6. Isso importa para o ER148 (GND4 sem categoria de Investimento).
 - Na tela do item, a classificação é uma busca por nome ou código. Se Custeio (33) ou Investimento (44)
   não aparece, o programa não autorizou essa categoria.
-- Se a tela aceita 6 ou 8 dígitos **não foi visto**. Pesquise e escolha da lista que o sistema mostrar;
-  não digite um código que a busca não retornou.
+- Na tela do item (treinamento 2.39.2) a busca lista **os dois níveis**: "339036 - OUTROS SERVIÇOS DE
+  TERCEIROS - PESSOA FÍSICA" (6 dígitos) e "33903606 - ... => SERVIÇOS TÉCNICOS PROFISSIONAIS" (8). Busca
+  por nome funcionou; digite devagar (a busca reage a teclas, não a `fill`). Escolha da lista que o
+  sistema mostrar; não digite um código que a busca não retornou.
 
 ## Unidades de medida
 
-Use a sigla ou o nome exatamente como em `referencia.md` §4. Cuidado com acento e símbolo no select
+Na tela do item, o combobox mostra **só o nome** ("UNIDADE", "AMPOLA", 81 opções), não a sigla. Use o
+nome exatamente como em `referencia.md` §4. Cuidado com acento e símbolo no select
 pesquisável (`MÊS`, `CÓPIA`, `T/KM²`). Não há "População", "Pessoas", "Serviço" nem "Diária": se o item
 pedir uma unidade que não existe, pergunte ao usuário qual usar.
 
