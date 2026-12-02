@@ -24,7 +24,8 @@ Os módulos são apps separados no mesmo domínio:
 | Cadastro | `/ep-cadastro-web/cadastro/` | Ente Estadual, Terceiro Setor (OSC), Usuário, Perfil |
 | Gestão Financeira | `/gestaofinanceira/` | Extrato, Classificar Ingresso, OPP, Cadastro Bancário |
 
-Telas, campos e URLs exatos: **`telas.md`**. Códigos de mensagem: **`erros.md`**.
+Telas, campos e URLs exatos: **`telas.md`**. Códigos de mensagem: **`erros.md`**. O que cada perfil de
+usuário pode fazer: **`perfis.md`** (antes de dizer "não tem permissão", confira lá qual perfil tem).
 
 ## Ciclo de vida e qual skill usar
 

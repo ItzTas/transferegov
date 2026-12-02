@@ -12,9 +12,10 @@ description: Use when Transferegov.br / Esteira de Parcerias returns ER039 ("CNP
 O ER039 significa que o CNPJ não existe **dentro da Esteira**. Estar ativo na Receita não basta.
 Consultar Receita, SEI ou painéis não muda nada: o que resolve é este cadastro.
 
-1. Confira se o vínculo ativo tem permissão de cadastro. Na sessão de referência, quem cadastrou foi um
-   usuário com perfil de administrador no módulo de Cadastro. Se faltar permissão, pare e diga isso ao
-   usuário.
+1. Confira se o vínculo ativo tem permissão de cadastro. No catálogo de perfis do treinamento, **só o
+   "Cadastrador de Terceiro Setor - Nível 1" tem "Inserir" em Terceiro Setor**; o Gestor Repassador não
+   tem (`navegacao/perfis.md`). Na reunião de referência, quem cadastrou era administrador. A própria OSC
+   também pode se cadastrar pelo "Autocadastro". Se faltar permissão, pare e diga isso ao usuário.
    O módulo de Cadastro (`/ep-cadastro-web/`) é outro app. Se ele pedir login de novo, o usuário
    entra pelo gov.br como antes.
 2. Menu ☰ > Cadastro > Demais Instituições > Terceiro Setor
