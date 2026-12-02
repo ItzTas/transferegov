@@ -20,9 +20,10 @@ Enviada para Análise ──Iniciar Análise──> Proposta Em Análise ──I
       │                                    Concluir Análise ──> Aprovada / Rejeitada <───────┘
 ```
 
-Tudo nesta skill foi visto no treinamento 2.39.2, com uma proposta fictícia, até o "Encaminhar para
-Complementação". O "Concluir Análise" (aprovar ou rejeitar) **não foi executado**: confira cada tela
-com `browser_snapshot`.
+Tudo nesta skill foi testado no treinamento 2.39.2 com uma proposta fictícia: iniciar, registrar
+análises, encaminhar para complementação, desfazer o encaminhamento e concluir com aprovação. Só a
+rejeição não foi executada. Perfil exigido: "Gestor Repassador - Atos Preparatórios - nível 1" (único com
+"Realizar Análise"; ver `navegacao/perfis.md`).
 
 ## Passo 0: reúna os dados
 
@@ -56,9 +57,16 @@ Peça, **numa pergunta só**:
    - **Encaminhar para Complementação**: o sistema pergunta "(AT003) A parceria <código>, será(ão)
      enviada para complementação. Deseja continuar?" → "Sim". Situação: "Em Análise (Proposta Enviada
      para Complementação)".
-   - **Concluir Análise**: aprova ou rejeita conforme as análises registradas. Diálogo e resultado
-     **não vistos**; trate como irreversível.
+   - **Concluir Análise**: o sistema pergunta "(AT012) A análise será concluída. Deseja continuar?" →
+     "Sim". Antes, o programa pode exigir certos tipos: sem eles dá **ER090** ("Para concluir a análise
+     é necessário registrar a(s) análise(s) na(s) fase(s): Proposta (Análise Financeira) com resultado
+     Aprovada ou Rejeitada."); registre o tipo pedido e conclua de novo. Com análises aprovadas, a
+     situação vira "Em Análise (**Proposta Aprovada e Plano de Trabalho Enviado para Elaboração**)",
+     aparecem as abas Plano de Trabalho e Dados Bancários e o rodapé passa a ter só "Estornar Conclusão
+     da Análise". A vez passa ao recebedor (plano de trabalho, em `transferegov:proposta`).
    - **Estornar Início**: volta para "Proposta Enviada para Análise". Diálogo **não visto**.
+   - **Depois de encaminhar para complementação**, o repassador só tem "Estornar Envio" (sem diálogo):
+     ele desfaz o encaminhamento e volta para "Proposta Em Análise", com os botões de análise de novo.
 6. **Verifique** a situação no cabeçalho e o "Histórico de Análises".
 
 ## Complementação: o que o recebedor vê
@@ -81,6 +89,8 @@ conseguir editar; oriente a confirmar com o suporte ou com quem opera o programa
 | Sintoma | Causa e correção |
 |---|---|
 | ER021 ao abrir a parceria | Vínculo errado (o login pode cair em outro vínculo). Troque pelo avatar. |
+| ER090 ao concluir | Falta análise de um tipo exigido (a mensagem diz qual). Inclua e conclua de novo. |
+| Sem botões de análise, só "Estornar Envio" | A proposta está encaminhada para complementação. "Estornar Envio" desfaz (pergunte antes). |
 | Sem botão "Iniciar Análise" | Aberta pelo olho (leitura) em vez do lápis, ou proposta ainda não enviada. |
 | Diálogo do processo SEI não fecha | O "Salvar" ainda está processando. Espere o IN001; não clique de novo nem troque o número. |
 | Checkbox de Tipo de Análise não marca | Clique no rótulo. |
