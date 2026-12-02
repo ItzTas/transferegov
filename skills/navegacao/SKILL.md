@@ -97,10 +97,32 @@ usuário.
 | Ação | Regra |
 |---|---|
 | Consultar, pesquisar, abrir detalhamento | Livre. |
-| Incluir/Salvar/Salvar Rascunho | Antes da **primeira** gravação da tarefa, mostre um resumo de tudo que vai preencher e espere um "ok". Depois, siga gravando o que foi aprovado. **Exceção:** cada OPP (pagamento) tem o seu próprio "ok" antes de salvar (`transferegov:gestao-financeira`). |
+| Incluir/Salvar/Salvar Rascunho | Siga o **modo de confirmação** combinado no início da tarefa (seção abaixo). **Exceção:** cada OPP (pagamento) tem o seu próprio "ok" antes de salvar (`transferegov:gestao-financeira`). |
 | **Disponibilizar**, **Enviar para Análise**, **Iniciar Análise**, **Encaminhar para Complementação**, **Concluir Análise**, aprovar/rejeitar, **Enviar ao Obrasgov**, **autorizar OPP** | **Sempre** pare e peça confirmação explícita, separada, para aquele item, mesmo com um "ok" geral. São ações que publicam, tramitam ou movem dinheiro, e várias não têm volta. "Faz rápido" ou "pode seguir" não autoriza. |
 | Excluir, estornar, cancelar | Confirmação explícita, citando o item. |
 | Validação do sistema | Nunca contorne com `browser_evaluate` ou JS. Erro = corrija o dado ou pare e pergunte. |
+
+### Modo de confirmação das gravações
+
+Se a tarefa tem **mais de uma gravação**, pergunte antes da primeira qual modo o usuário quer:
+
+- **Item por item** (padrão, e o que vale se ele não responder): preencha o formulário, **pare antes do
+  "Salvar"**, mostre a tela preenchida (`browser_take_screenshot` ou os valores lidos dos campos) e espere
+  o "ok" daquele item. Só então salve e confira o IN001.
+- **Lista única:** mostre a lista completa do que vai gravar, espere um "ok" e grave tudo.
+
+"Pode fazer", "adiciona os outros" e parecidos aprovam **o conteúdo**, não trocam o modo. Se o usuário
+disse que quer confirmar antes de gravar, é item por item, com a tela preenchida, mesmo que a lista já
+tenha sido aprovada.
+
+**Gravação sem volta para o perfil → só item por item.** Antes de gravar, veja se a lista tem
+"Editar"/excluir para o perfil ativo. Se não tem (ex.: Parlamentar Estadual, em que nenhum perfil exclui
+e alguns nem editam), não ofereça a lista única.
+
+**Script de gravação em lote** (`browser_run_code_unsafe` preenchendo e salvando vários registros): só
+no modo lista única, só com os itens já aprovados e nunca com um item que tenha pergunta pendente ao
+usuário. O script roda até o fim sem esperar resposta. Uma pergunta feita no chat durante a execução
+chega tarde demais.
 
 ## Trabalhando com o Playwright aqui
 

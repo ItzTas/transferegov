@@ -197,7 +197,14 @@ recebida, a edição não foi testada. Os dados do programa trazem regras de edi
 - Filtros: Ano, UF (vem com a UF do vínculo), Código do Parlamentar, Tipo, Nome. Vazio dá AT001. O
   filtro de código compara o valor inteiro: "990" não encontra o 9901.
 - Tabela: Ano / UF / Código do Parlamentar / Tipo / Nome / Ações (Editar, Visualizar). O cadastro é
-  por **ano**.
+  por **ano** e **UF**, não por unidade: a tabela não tem coluna de unidade, e em produção (02/12/2026) o
+  vínculo "ESTADO DE RORAIMA - G E R" listou um parlamentar incluído antes, em outra sessão de cadastro.
+- **"Editar" depende do perfil.** Em produção, com o vínculo "ESTADO DE RORAIMA - G E R", a lista só
+  mostrou "Visualizar", inclusive nos registros que o próprio usuário acabara de incluir, mas "Incluir"
+  funcionou. Nesse caso uma inclusão errada só se corrige pedindo ao suporte. Confira a coluna Ações
+  **antes** de incluir.
+- Para saber se um código já existe, preencha o filtro "Código do Parlamentar" e "Pesquisar": aparece a
+  linha ou o AT001. Lendo a tabela por script, use `getByRole('cell')` (as células não são `<td>`).
 - Inclusão ("Incluir"): `/atos-prep/parlamentar-estadual/edicao`. Campos: Ano, UF (travado na UF do
   ente), Código (texto livre, ex. "01", "11"), Tipo (**Individual, Bancada ou Comissão**), Nome, E-mail
   (Opcional). Botão "Salvar".
