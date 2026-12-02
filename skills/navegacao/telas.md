@@ -1,8 +1,10 @@
 # Telas da Esteira de Parcerias
 
-Domínio: `https://parcerias.transferegov.sistema.gov.br`. Rótulos exatos como aparecem na versão
-2.39.2 (dezembro de 2026). Fonte: gravação de uma sessão real de cadastro. Quando algo não foi visto,
-está marcado como **não visto**. Nesse caso, use `browser_snapshot` e não presuma.
+Domínio: `https://parcerias.transferegov.sistema.gov.br` (treinamento:
+`https://tre-siconv.estaleiro.serpro.gov.br`, mesmos caminhos). Rótulos exatos como aparecem na versão
+2.39.2 (dezembro de 2026). Fontes: gravação de uma sessão real de cadastro e exploração do ambiente de
+treinamento. Quando algo não foi visto, está marcado como **não visto**. Nesse caso, use
+`browser_snapshot` e não presuma.
 
 Layout comum: ☰ abre o menu lateral; avatar (canto superior direito) troca o vínculo; à direita do
 breadcrumb ficam o relógio da sessão e a unidade ativa; rodapé fixo com "Voltar" à esquerda e os botões
@@ -15,7 +17,7 @@ de ação à direita.
 3. [Programa: aba Dados](#programa-aba-dados)
 4. [Programa: aba Beneficiários e Contas](#programa-aba-beneficiarios-e-contas)
 5. [Programa: abas Plano de Trabalho, Requisitos, Configuração de Anexos](#programa-demais-abas)
-6. [Detalhamento do Programa](#detalhamento-do-programa)
+6. [Detalhamento do Programa](#detalhamento-do-programa) e [Parceria](#parceria-consulta-e-detalhamento)
 7. [Parlamentar Estadual](#parlamentar-estadual)
 8. [Terceiro Setor (OSC)](#terceiro-setor-osc)
 9. [Ente Estadual e usuários](#ente-estadual-e-usuarios)
@@ -133,8 +135,31 @@ realizado(a) com sucesso!" e volta para Gerenciar Programa com Situação "Dispo
 
 ## Detalhamento do Programa
 
-- `/atos-prep/programa/detalhamento/<id>` (olho na consulta). Somente leitura, mesmas 5 abas. Use para
-  conferir o resultado final.
+- `/atos-prep/programa/detalhamento/<id>` (olho na consulta). Somente leitura. Use para conferir o
+  resultado final.
+- Abas vistas no treinamento (2.39.2): Dados | Beneficiários e Contas | Plano de Trabalho |
+  **Contrapartida** | Requisitos | Configuração de Anexos. "Contrapartida" não apareceu na sessão de
+  referência; pode depender do programa.
+- O recebedor também abre esta tela (botão "Abrir Programa" na proposta). A aba Plano de Trabalho mostra
+  "Dispensar envio do plano de trabalho?": com **Sim**, a proposta não tem abas Plano de Trabalho nem
+  Dados Bancários.
+
+## Parceria (consulta e detalhamento)
+
+- Menu: ☰ > Gestão da Parceria > Parceria. Consulta: `/ep-atos-prep-web/atos-prep/proposta/consulta`
+  (título "Gestão de Parcerias", "Lista de Parcerias").
+- Recebedor vê o botão **"Incluir Proposta"**; repassador não (ver `transferegov:proposta`).
+- Filtros: Código da Parceria (`0000-00000000`), Ente Recebedor/Proponente (busca), Situação da Parceria,
+  Nome da Parceria, Tags, Cadastrada Via Integração, Possui Empenho, Número Externo; seções recolhidas
+  "Programa", "Recebedor/Proponente", "Refine sua Busca".
+- **Situação da Parceria**: Em Elaboração, Em Análise, Aprovada, Rejeitada, Assinada, Em Captação, Em
+  Execução, Em Prestação de Contas, Inativa.
+- Tabela: Código da Parceria / Nome da Parceria / Ente Repassador / Concedente / Ente Recebedor /
+  Proponente / Situação da Parceria / Ações (repassador: Editar, Visualizar; recebedor: Visualizar).
+- Detalhamento: `/atos-prep/proposta/detalhamento/<id>`. Cabeçalho com Parceria, Programa, Situação,
+  Recebedor/Proponente e Repassador/Concedente (botões "Abrir ..."), botão "Gerar Relatório da Parceria".
+  Abas de uma parceria em execução: Proposta · Plano de Trabalho · Dados Bancários · Análise ·
+  Publicação · Instrumento · Alterações · Autorização Execução · Dados Orçamentários · Histórico.
 
 ## Parlamentar Estadual
 

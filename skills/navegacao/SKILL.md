@@ -1,6 +1,6 @@
 ---
 name: navegacao
-description: Use when operating Transferegov.br / Esteira de Parcerias (parcerias.transferegov.sistema.gov.br) through a browser or Playwright - logging in with gov.br, finding a menu or screen, reading an error code like ER039, ER148, AT001, AT008, AT018, or before any create/save/disponibilizar action there. Covers state-level (estadual) emendas parlamentares, e.g. Roraima under Decreto Estadual 40.317-E/2026.
+description: Use when operating Transferegov.br / Esteira de Parcerias (parcerias.transferegov.sistema.gov.br or the training environment tre-siconv) through a browser or Playwright - logging in with gov.br, finding a menu or screen, reading an error code like ER039, ER148, ER001, AT001, AT008, or before any save, enviar, disponibilizar or autorizar action there. Covers state-level (estadual) emendas parlamentares.
 ---
 
 # Transferegov: navegação e regras de operação
@@ -20,65 +20,110 @@ Os módulos são apps separados no mesmo domínio:
 
 | Módulo | Caminho base | O que tem |
 |---|---|---|
-| Atos Preparatórios | `/ep-atos-prep-web/` | Programa, Parlamentar Estadual |
-| Cadastro | `/ep-cadastro-web/cadastro/` | Ente Estadual, Terceiro Setor (OSC), usuários |
+| Atos Preparatórios | `/ep-atos-prep-web/atos-prep/` | Programa, Parceria (propostas), Parlamentar Estadual, Relatório de Execução |
+| Cadastro | `/ep-cadastro-web/cadastro/` | Ente Estadual, Terceiro Setor (OSC), Usuário, Perfil |
+| Gestão Financeira | `/gestaofinanceira/` | Extrato, Classificar Ingresso, OPP, Cadastro Bancário |
 
-Telas, campos e URLs exatos: **`telas.md`** nesta pasta. Códigos de erro: **`erros.md`**.
+Telas, campos e URLs exatos: **`telas.md`**. Códigos de mensagem: **`erros.md`**.
+
+## Ciclo de vida e qual skill usar
+
+| Fase | Quem | Skill |
+|---|---|---|
+| Programa de emenda, parlamentar, beneficiário, Disponibilizar | Repassador | `transferegov:programa-emenda` |
+| OSC no Terceiro Setor, usuário do ente | Repassador/administrador | `transferegov:cadastros` |
+| Proposta (Em Elaboração → Em Análise) | Recebedor (OSC) | `transferegov:proposta` |
+| Readequação do plano, intervenção/Obrasgov | Recebedor pede, repassador analisa | `transferegov:readequacao` |
+| Extrato, ingresso, OPP | Ambos, por perfil | `transferegov:gestao-financeira` |
+| Relatório de Execução | Proponente envia, concedente analisa | `transferegov:relatorio-execucao` |
+| Códigos de despesa, unidades | Quem preenche o plano | `transferegov:listas` |
+| Documentos vindos do SEI | Quem anexa | `transferegov:anexos-sei` |
+
+Situações de uma parceria: Em Elaboração, Em Análise, Aprovada, Rejeitada, Assinada, Em Captação,
+Em Execução, Em Prestação de Contas, Inativa.
 
 ## Login e sessão
 
 1. Abra `https://parcerias.transferegov.sistema.gov.br/ep-atos-prep-web/home` com o Playwright.
-2. Clique em "Entrar com gov.br". **Quem digita CPF, senha e 2FA é o usuário**, na janela do Playwright.
-   Nunca peça a senha no chat e nunca a digite.
+2. Clique em "Entrar com gov.br". **Quem faz o login é o usuário**, na janela do Playwright: CPF, senha,
+   2FA e **CAPTCHA** (o gov.br pode mostrar hCaptcha). Nunca tente resolver CAPTCHA. Só digite senha se
+   o usuário pedir, e nunca grave senha em arquivo.
 3. Espere o usuário avisar que entrou. Confira com `browser_snapshot` se o cartão "Seus Vínculos" apareceu.
-4. **Vínculo:** canto superior direito, à direita do breadcrumb, mostra a unidade ativa (ex.
-   "SECRETARIA DE ESTADO DA CULTURA E TURISMO - SECULT - SECULT"). Se não for a unidade da tarefa, troque
+4. **Vínculo:** à direita do breadcrumb aparece a unidade ativa. Se não for a unidade da tarefa, troque
    pelo avatar → "Selecione outro vínculo para operar:".
 5. **Sessão expira.** Ao lado da unidade há um relógio em contagem regressiva (~20 min). Se a página
    voltar a mostrar "Entrar com gov.br", peça novo login e retome do último passo salvo. Não refaça o
    que já salvou: confira antes na tela de consulta.
 
+## Ambiente de treinamento
+
+Para ensaiar um fluxo ou ver uma tela antes de mexer em produção:
+
+- Entrada: `https://tre.cadastro.transferegov.sistema.gov.br/ep-cadastro-web/home`. Depois do login, o
+  domínio vira `https://tre-siconv.estaleiro.serpro.gov.br` com os **mesmos caminhos** de produção.
+- Login pelo gov.br de homologação (`sso.staging.acesso.gov.br`), com hCaptcha e contas de teste que o
+  usuário fornece. É instável: "Sistema indisponível no momento... (ERL0004800)" se resolve tentando de
+  novo depois de alguns minutos.
+- Mesmo no treinamento, pergunte antes de gravar e use nomes fictícios. Os dados são compartilhados com
+  outros usuários do treinamento.
+- Para usar duas contas ao mesmo tempo (repassador e recebedor), abra a segunda numa aba com
+  `browser_tabs` + `isolatedContext`.
+
 ## Menu lateral (☰)
 
 - **Cadastro**: Ente Federal · Ente Estadual/Distrital · Ente Municipal · Fundo · Colegiado ·
-  Demais Instituições › (Empresa ou Consorcio · **Terceiro Setor** · Pessoa Física · Autocadastro) ·
-  Usuário/Perfil
+  Demais Instituições › (Empresa ou Consórcio · **Terceiro Setor** · Pessoa Física · Autocadastro) ·
+  Perfil · Usuário
 - **Programa** → Gerenciar Programa
 - **Gestão da Parceria**: Parceria (propostas) · Publicação em Lote · Domicílio Bancário ·
   **Parlamentar Estadual**
-- Gestão Financeira · Execução · Informações Gerenciais · Administrativo (Parlamentar Federal, Cadastro
-  Bancário)
+- **Gestão Financeira**: Classificar Ingresso · Extrato Bancário · Emitir Recibo do Incentivador, e,
+  conforme o perfil, Analisar Classificação · Gerar DBF · Ordenadores de Despesas - OPP · OPP ·
+  Autorizar OPP GF · Autorizar OPP OD
+- **Execução**: Relatório de Execução
+- **Informações Gerenciais**: Processamentos em Lote
+- **Administrativo**: Parlamentar Federal · Cadastro Bancário
 
-**O menu muda com o perfil e o vínculo.** Um item pode não aparecer para um usuário e aparecer para
-outro. Se o item não estiver no menu, use o campo "Filtrar" do topo do menu ou a URL direta de
-`telas.md` (ex. `/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta`). Se a URL também não
-abrir, o perfil não tem permissão: diga isso ao usuário.
+**O menu muda com o perfil e o vínculo.** Se o item não estiver no menu, use o campo "Filtrar" do topo do
+menu ou a URL direta de `telas.md`. Se a URL também não abrir, o perfil não tem permissão: diga isso ao
+usuário.
 
 ## Regras de segurança (valem para todas as skills do plugin)
 
 | Ação | Regra |
 |---|---|
 | Consultar, pesquisar, abrir detalhamento | Livre. |
-| Incluir/Salvar (parlamentar, OSC, usuário, programa em rascunho) | Antes da **primeira** gravação, mostre ao usuário um resumo de tudo que vai preencher e espere um "ok". Depois disso, siga gravando o que foi aprovado. |
-| **Disponibilizar** programa | **Sempre** pare e peça confirmação explícita, separada, mesmo que já tenha um "ok" geral. O alerta AT008 avisa que **não dá para desfazer** e o programa fica público no Acesso Livre. "Faz rápido" ou "pode seguir" não autoriza isso. |
-| Excluir qualquer coisa | Confirmação explícita, citando o item. |
+| Incluir/Salvar/Salvar Rascunho | Antes da **primeira** gravação da tarefa, mostre um resumo de tudo que vai preencher e espere um "ok". Depois, siga gravando o que foi aprovado. **Exceção:** cada OPP (pagamento) tem o seu próprio "ok" antes de salvar (`transferegov:gestao-financeira`). |
+| **Disponibilizar**, **Enviar para Análise**, **Concluir Análise**, aprovar/rejeitar, **Enviar ao Obrasgov**, **autorizar OPP** | **Sempre** pare e peça confirmação explícita, separada, para aquele item, mesmo com um "ok" geral. São ações que publicam, tramitam ou movem dinheiro, e várias não têm volta. "Faz rápido" ou "pode seguir" não autoriza. |
+| Excluir, estornar, cancelar | Confirmação explícita, citando o item. |
 | Validação do sistema | Nunca contorne com `browser_evaluate` ou JS. Erro = corrija o dado ou pare e pergunte. |
 
 ## Trabalhando com o Playwright aqui
 
-- Use `browser_snapshot` antes de cada clique: os campos são componentes com busca (select pesquisável,
-  lupa ao lado do campo) e os rótulos de `telas.md` são os nomes acessíveis.
+- Use `browser_snapshot` antes de cada clique. Os rótulos de `telas.md` são os nomes acessíveis.
+- **Carregamento:** muitas telas mostram "Carregando" depois de abrir. Use
+  `browser_wait_for` com `textGone: "Carregando"` antes de ler a tela.
+- **Checkbox:** o rótulo cobre a caixa (padrão visual gov.br). Clique no rótulo (`label[for=...]`) ou
+  no texto; clicar na caixa dá timeout.
+- **Iframe:** algumas páginas rodam dentro de iframe e seletores CSS de página não acham os elementos.
+  Use as refs do snapshot.
 - Campos com **lupa** (Código do Parlamentar, CNPJ) só valem depois de clicar na lupa e o sistema
-  carregar o resultado. Digitar e confirmar sem a lupa deixa o campo vazio.
-- Toda gravação mostra um banner "(IN001) ... realizado(a) com sucesso!". Sem esse banner, **não**
-  considere salvo: tire `browser_snapshot` e leia a mensagem.
-- Mensagens de erro e alerta vêm com código entre parênteses. Procure o código em `erros.md` antes de
-  improvisar.
+  carregar o resultado.
+- Selects pesquisáveis: clique no combobox, depois na `option`. Antes de escolher, leia as opções: elas
+  mostram o que o programa ou o perfil permite.
+- Toda gravação em Atos Preparatórios e Cadastro mostra um banner "(IN001) ... realizado(a) com
+  sucesso!". Sem esse banner, **não** considere salvo. Na Gestão Financeira os sucessos vêm sem código:
+  leia o texto e confira a situação na lista. Mensagens com código: procure em `erros.md`.
+- **Nem toda ação irreversível tem diálogo do sistema.** "Disponibilizar" mostra o AT008, mas "Enviar
+  para Análise" e "Estornar Envio" da proposta executam no primeiro clique. A confirmação com o usuário
+  é sempre do Claude, **antes** do clique; não conte com o sistema para perguntar.
 
 ## Erros comuns
 
 - Inventar menus do SICONV ("Programas > Consultar Programas", "Beneficiários Específicos"). Use `telas.md`.
-- Procurar o beneficiário antes de a OSC existir em Cadastro > Terceiro Setor (dá ER039). Veja a skill
+- Procurar o beneficiário antes de a OSC existir em Cadastro > Terceiro Setor (dá ER039). Veja
   `transferegov:cadastros`.
-- Tratar "Salvar Rascunho" como fim do trabalho. O programa só recebe propostas depois de
-  Disponibilizar, com a situação "Disponibilizado" e a tag "Recebendo".
+- Tratar "Salvar Rascunho" como fim do trabalho. Programa só recebe propostas depois de Disponibilizar;
+  proposta só tramita depois de "Enviar para Análise".
+- Seguir um manual oficial antigo ao pé da letra. Os manuais publicados são de versões de 2024-2025; a
+  tela da versão atual pode ser diferente. Na dúvida, vale o que a tela mostra.

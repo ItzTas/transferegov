@@ -5,7 +5,7 @@ O texto está como aparece na tela (versão 2.39.2, dezembro de 2026). `<...>` m
 
 | Código | Texto | Onde aparece | O que fazer |
 |---|---|---|---|
-| IN001 | "(IN001) Inclusão realizado(a) com sucesso!" / "Alteração ..." / "Disponibilização ..." | Depois de qualquer gravação | Confirmação de que salvou. Sem ela, não salvou. |
+| IN001 | "(IN001) Inclusão realizado(a) com sucesso!" / "Alteração ..." / "Disponibilização ..." | Depois de qualquer gravação nos módulos Atos Preparatórios e Cadastro (também no "Enviar para Análise" e no "Estornar Envio" da proposta) | Confirmação de que salvou. Sem ela, não salvou. Exceção: Gestão Financeira (ver abaixo). |
 | IN002 | "(IN002) Informações de responsabilidade da Receita Federal. Para atualizar os dados, entre em contato com os responsáveis pela atualização." | Dados vindos da Receita (ente, OSC, usuário) | Só informativo. Esses campos não são editáveis aqui. |
 | AT001 | "(AT001) Nenhum resultado encontrado para os parâmetros de consulta informados." | Qualquer consulta | Não é erro. Ex.: em Parlamentar Estadual, significa que o parlamentar ainda não foi cadastrado → "Incluir". |
 | AT003 | "(AT003) A Norma Instituidora "<nome>", será(ão) excluída. Deseja continuar?" / "(AT003) O critério <texto>, será(ão) excluido. Deseja continuar?" | Excluir norma (programa) ou critério (Requisitos) | Confirmação de exclusão. Só confirme se a exclusão foi pedida. |
@@ -14,7 +14,30 @@ O texto está como aparece na tela (versão 2.39.2, dezembro de 2026). `<...>` m
 | (campo) | "Campo obrigatório" / "Formato inválido" / "CNPJ inválido" | Embaixo do campo | Corrija o campo. "CNPJ inválido" costuma ser dígito trocado: confira com o usuário, não "conserte" o número sozinho. |
 | ER013 | "(ER013) Existem erros de preenchimento no formulário. Verifique a mensagem de erro junto a cada campo." | Ao confirmar um formulário | Leia as mensagens embaixo de cada campo (`browser_snapshot`). |
 | ER039 | "(ER039) O CNPJ <cnpj> não consta no cadastro de Unidades da Esteira de Parcerias." | Incluir Beneficiário Parlamentar, ao pesquisar o CNPJ | A entidade não está cadastrada na Esteira. Cadastre-a em **Cadastro > Demais Instituições > Terceiro Setor** (skill `transferegov:cadastros`) e pesquise o CNPJ de novo no mesmo modal. Consultar Receita ou SEI não resolve. |
+| ERL0004800 | "Sistema indisponível no momento. Por favor tente novamente em alguns minutos. (ERL0004800)" | Login gov.br (visto no de homologação, usado pelo treinamento) | Instabilidade do gov.br. Espere alguns minutos; o usuário refaz o login (com CAPTCHA). |
+| ER001 | "(ER001) Público-Alvo obrigatório(a)." / "(ER001) Resultado Esperado obrigatório(a)." (manual: "(ER001) Anexo tipo "<tipo>" (<aba>) obrigatório(a).") | Proposta, "Enviar para Análise" (o "Salvar Rascunho" aceita incompleto) | Campo ou anexo obrigatório faltando. As pendências aparecem todas juntas: corrija cada uma, salve, peça confirmação de novo e reenvie. |
+| ER164 | "(ER164) O anexo do tipo "<tipo>" foi exigido no programa e deve ser anexado na aba <aba>." | Proposta, "Enviar para Análise" | Anexe um arquivo com esse Tipo de Anexo (aparece com "(obrigatório)" no combobox do modal). |
 | ER148 | "(ER148) Ao informar GND4 - Investimento no beneficiário de emenda parlamentar é necessário informar ao menos uma categoria de despesa de Investimento." | Disponibilizar | O beneficiário tem GND4 preenchido (até "0,00" conta) e o programa não marca nenhuma Categoria de Despesa de Investimento. Se a emenda é só custeio: edite o beneficiário (lápis) e **deixe GND4 vazio**. Se tem investimento: marque a categoria em Dados > Categoria de Despesa. |
+
+## Códigos vistos nos manuais oficiais (versões de 2024-2025)
+
+Estes vêm dos manuais publicados em gov.br/transferegov e **não foram vistos** na versão 2.39.2. O texto
+pode ter mudado; o código costuma continuar o mesmo.
+
+| Código | Texto | Onde aparece | O que fazer |
+|---|---|---|---|
+| IN001 | "(IN001) Enviar para Análise realizado(a) com sucesso!" / "(IN001) Iniciar Readequação realizado(a) com sucesso!" / "(IN001) Envio ao Obrasgov da intervenção <nome> realizado(a) com sucesso!" | Relatório de Execução, readequação, intervenção | Sucesso da ação nomeada. No envio da **proposta** (visto na 2.39.2) vem só "Alteração realizado(a)" + Situação "Em Análise". |
+| ER102 | "(ER102) Metas com percentuais maiores que os definidos nas metas padrão do programa." | Proposta, "Enviar para Análise" | Uma meta passou do percentual máximo da meta padrão. Ajuste os itens com o usuário. |
+| AT012 | "(AT012) A análise será concluída. Deseja continuar?" | "Concluir Análise" (readequação) | Só "Sim" com confirmação explícita do usuário. |
+| AT023 | "(AT023) Não é possível incluir ou assinar instrumento enquanto existir uma readequação "Em Andamento"." / "(AT023) Não é possível editar a Parceria enquanto existir uma readequação "Em Andamento"." | Edição da Parceria | Termine ou cancele a readequação antes (cancelar exige confirmação). |
+| ER400 | "(ER400) O período compreendido entre a Data Inicial e Data Final previstas para a Intervenção, em "meses", na intervenção com Nome do Projeto "<nome>", não pode ser superior à duração do Plano de Trabalho." | "Enviar ao Obrasgov" | Ajuste as datas da intervenção com o usuário. |
+| ER386 | "(ER386) Não é possível atribuir o perfil OD-OPP(OD-OPP) quando o usuário já possui o perfil GF-OPP(GF-OPP)" | Ordenadores de Despesas - OPP | Segregação de funções. Outra pessoa precisa ser OD-OPP. |
+
+**Gestão Financeira:** nos manuais, as mensagens de sucesso desse módulo vêm **sem código** (ex.
+"Autorização GF-OPP efetuada com sucesso"). Lá, "sem IN001 não salvou" não vale: leia o texto e confira
+a situação na lista. Detalhes em `transferegov:gestao-financeira`.
+
+## Observação sobre o ER148
 
 Na reunião de referência, o ER148 foi resolvido editando o beneficiário. Depois disso, a linha mostrava
 "GND4 0.00" riscado. O conteúdo exato da edição não ficou visível; "deixar GND4 vazio" é a leitura mais
