@@ -85,6 +85,10 @@ Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envi
    - Sucesso: IN001 e Situação "Em Análise (Proposta Enviada para Análise)", botão "Estornar Envio".
 9. **Estornar Envio** (se precisar corrigir): também sem diálogo do sistema, então peça confirmação antes.
    Volta para "Em Elaboração". Só funciona antes de o repassador iniciar a análise.
+10. **Complementação solicitada pelo repassador**: a situação fica "Em Análise (Proposta Enviada para
+    Complementação)" e o parecer está em aba Análise > "Detalhar Análise". Na 2.39.2 os campos ficaram
+    bloqueados e sem botão de resposta: como responder **não foi descoberto**. Leia o parecer para o
+    usuário e não prometa edição.
 
 ## Ao terminar, informe
 
@@ -105,4 +109,5 @@ Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envi
 | ER164 no envio | Falta o anexo do tipo citado, na aba citada. Anexe com esse Tipo de Anexo. |
 | ER102 no envio | Meta acima do percentual da meta padrão. Ajuste os valores. |
 | Plano de Trabalho sumiu | O programa dispensa o plano: normal, siga sem ele. |
+| ER021 ao abrir a própria proposta | O login entrou noutro vínculo. Troque pelo avatar para o vínculo dono da proposta. |
 | Sessão caiu | Novo login (usuário). Abra `/atos-prep/proposta/edicao/<id>`; não inclua outra. |

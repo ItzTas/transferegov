@@ -33,6 +33,7 @@ Telas, campos e URLs exatos: **`telas.md`**. Códigos de mensagem: **`erros.md`*
 | Programa de emenda, parlamentar, beneficiário, Disponibilizar | Repassador | `transferegov:programa-emenda` |
 | OSC no Terceiro Setor, usuário do ente | Repassador/administrador | `transferegov:cadastros` |
 | Proposta (Em Elaboração → Em Análise) | Recebedor (OSC) | `transferegov:proposta` |
+| Análise da proposta (Iniciar Análise, parecer, complementação, conclusão) | Repassador | `transferegov:analise-proposta` |
 | Readequação do plano, intervenção/Obrasgov | Recebedor pede, repassador analisa | `transferegov:readequacao` |
 | Extrato, ingresso, OPP | Ambos, por perfil | `transferegov:gestao-financeira` |
 | Relatório de Execução | Proponente envia, concedente analisa | `transferegov:relatorio-execucao` |
@@ -49,8 +50,10 @@ Em Execução, Em Prestação de Contas, Inativa.
    2FA e **CAPTCHA** (o gov.br pode mostrar hCaptcha). Nunca tente resolver CAPTCHA. Só digite senha se
    o usuário pedir, e nunca grave senha em arquivo.
 3. Espere o usuário avisar que entrou. Confira com `browser_snapshot` se o cartão "Seus Vínculos" apareceu.
-4. **Vínculo:** à direita do breadcrumb aparece a unidade ativa. Se não for a unidade da tarefa, troque
-   pelo avatar → "Selecione outro vínculo para operar:".
+4. **Vínculo:** à direita do breadcrumb aparece a unidade ativa. **Confira a cada login**: o mesmo usuário
+   pode entrar num vínculo diferente do da última vez. Se não for a unidade da tarefa, troque pelo
+   avatar → "Selecione outro vínculo para operar:". Vínculo errado dá **ER021** ao abrir uma parceria de
+   outra unidade.
 5. **Sessão expira.** Ao lado da unidade há um relógio em contagem regressiva (~20 min). Se a página
    voltar a mostrar "Entrar com gov.br", peça novo login e retome do último passo salvo. Não refaça o
    que já salvou: confira antes na tela de consulta.
@@ -94,7 +97,7 @@ usuário.
 |---|---|
 | Consultar, pesquisar, abrir detalhamento | Livre. |
 | Incluir/Salvar/Salvar Rascunho | Antes da **primeira** gravação da tarefa, mostre um resumo de tudo que vai preencher e espere um "ok". Depois, siga gravando o que foi aprovado. **Exceção:** cada OPP (pagamento) tem o seu próprio "ok" antes de salvar (`transferegov:gestao-financeira`). |
-| **Disponibilizar**, **Enviar para Análise**, **Concluir Análise**, aprovar/rejeitar, **Enviar ao Obrasgov**, **autorizar OPP** | **Sempre** pare e peça confirmação explícita, separada, para aquele item, mesmo com um "ok" geral. São ações que publicam, tramitam ou movem dinheiro, e várias não têm volta. "Faz rápido" ou "pode seguir" não autoriza. |
+| **Disponibilizar**, **Enviar para Análise**, **Iniciar Análise**, **Encaminhar para Complementação**, **Concluir Análise**, aprovar/rejeitar, **Enviar ao Obrasgov**, **autorizar OPP** | **Sempre** pare e peça confirmação explícita, separada, para aquele item, mesmo com um "ok" geral. São ações que publicam, tramitam ou movem dinheiro, e várias não têm volta. "Faz rápido" ou "pode seguir" não autoriza. |
 | Excluir, estornar, cancelar | Confirmação explícita, citando o item. |
 | Validação do sistema | Nunca contorne com `browser_evaluate` ou JS. Erro = corrija o dado ou pare e pergunte. |
 
