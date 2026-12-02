@@ -45,8 +45,9 @@ Não invente texto de Objetivo/Problema. Leia o processo SEI indicado pelo usuá
 mostre o rascunho antes de usar.
 
 **Programa existente:** se o usuário pedir para usar um programa que já existe, abra-o em Gerenciar
-Programa. Se estiver "Disponibilizado", não há lápis (só detalhamento) e não dá para incluir
-beneficiário por este fluxo: pare e pergunte como seguir.
+Programa. Se estiver "Disponibilizado" e tiver lápis, a edição só tem "Salvar" e grava direto no programa
+público: confirme cada mudança com o usuário. Sem lápis, confira se o vínculo ativo é o da unidade dona
+do programa (`navegacao/telas.md`); se for e mesmo assim faltar o lápis, pare e pergunte como seguir.
 
 Mostre o resumo completo e espere o "ok". Esse "ok" cobre as inclusões e os "Salvar Rascunho" abaixo,
 mas **não** cobre o Disponibilizar.
@@ -80,6 +81,8 @@ mas **não** cobre o Disponibilizar.
    - Categoria de Despesa casa com os GND? GND4 preenchido sem categoria de Investimento dá **ER148**.
    - O total dos beneficiários bate com o valor da emenda?
    - As datas do período estão certas?
+   - Aba Dados com Público-Alvo, Resultado Esperado e Norma? Conta do tipo "Bancária" em Beneficiários e
+     Contas? Sem isso o Disponibilizar falha depois do AT008 (ER013, ER001, ER098).
 
    Mostre ao usuário um resumo do programa (ou um `browser_take_screenshot` de cada aba).
 8. **Disponibilizar.** Só com confirmação **explícita e separada** do usuário para este programa.
@@ -97,18 +100,22 @@ mas **não** cobre o Disponibilizar.
 Se só o nome do parlamentar está errado, edite o nome em Parlamentar Estadual; a edição é aceita mesmo
 com emenda ligada e a linha do programa passa a mostrar o nome novo. Código, Ano, Tipo e UF não se
 editam (`navegacao/telas.md`), então um parlamentar com código errado precisa ser trocado no programa.
-Num programa em rascunho, testado no treinamento 2.39.2:
+Testado no treinamento 2.39.2 com o programa em rascunho e também disponibilizado e recebendo propostas:
 
 1. Cadastre o parlamentar certo (passo 1).
-2. No programa, aba Beneficiários e Contas, inclua o beneficiário com o parlamentar certo e clique
-   "Salvar Rascunho".
+2. No programa, aba Beneficiários e Contas, inclua o beneficiário com o parlamentar certo e o mesmo
+   número de emenda. No rascunho, clique "Salvar Rascunho"; no disponibilizado, dá para fazer este passo e
+   o próximo e clicar "Salvar" uma vez só.
 3. Clique na lixeira da linha do parlamentar errado, selecionando pela linha e não por uma referência
    antiga, porque a tabela pode mudar de ordem depois do salvamento. Confira no AT002 se a emenda citada é
    a errada, clique "Sim" e depois "Salvar Rascunho". Antes desse salvamento a exclusão não foi gravada.
 4. Recarregue o programa e confira as linhas e o total.
 
-O parlamentar errado continua cadastrado, porque não existe excluir parlamentar. Num programa já
-disponibilizado não há lápis, e esse caminho não foi testado: pare e pergunte.
+O parlamentar errado continua cadastrado, porque não existe excluir parlamentar. Quando nenhum programa
+usa mais o código errado, o registro dele pode receber o nome do dono real daquele código (edição do
+Nome); antes disso, renomear muda o nome mostrado no programa. No programa disponibilizado, o "Salvar"
+grava direto no programa público, então confirme a troca com o usuário antes. Programa com proposta já
+recebida: não testado, pare e pergunte.
 
 ## Ao terminar, informe
 
@@ -127,5 +134,6 @@ disponibilizado não há lápis, e esse caminho não foi testado: pare e pergunt
 | Lupa do parlamentar não acha nada | Parlamentar não cadastrado, ou ano/código diferente. Volte ao passo 1. |
 | "Confirmar" do beneficiário desabilitado | Faltou clicar numa das lupas (parlamentar ou CNPJ). |
 | AT002 cita outra emenda | A tabela mudou de ordem depois do "Salvar Rascunho". Clique "Não" e use a lixeira pela linha (seletor com o código da emenda). |
+| Programa disponibilizado sem lápis | O vínculo ativo não é a unidade dona do programa. Troque pelo avatar e pesquise de novo. Se continuar sem lápis, pare e pergunte. |
 | Sessão caiu no meio | Novo login (usuário). Abra o programa pelo código em Gerenciar Programa (lápis). Não crie outro. |
 | Programa duplicado | Antes de "Incluir", pesquise em Gerenciar Programa pelo nome ou pela emenda. |
