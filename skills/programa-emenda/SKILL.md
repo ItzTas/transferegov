@@ -92,6 +92,24 @@ mas **não** cobre o Disponibilizar.
 
    Abra o Detalhamento (olho) para conferir.
 
+## Trocar o parlamentar de uma emenda
+
+Se só o nome do parlamentar está errado, edite o nome em Parlamentar Estadual; a edição é aceita mesmo
+com emenda ligada e a linha do programa passa a mostrar o nome novo. Código, Ano, Tipo e UF não se
+editam (`navegacao/telas.md`), então um parlamentar com código errado precisa ser trocado no programa.
+Num programa em rascunho, testado no treinamento 2.39.2:
+
+1. Cadastre o parlamentar certo (passo 1).
+2. No programa, aba Beneficiários e Contas, inclua o beneficiário com o parlamentar certo e clique
+   "Salvar Rascunho".
+3. Clique na lixeira da linha do parlamentar errado, selecionando pela linha e não por uma referência
+   antiga, porque a tabela pode mudar de ordem depois do salvamento. Confira no AT002 se a emenda citada é
+   a errada, clique "Sim" e depois "Salvar Rascunho". Antes desse salvamento a exclusão não foi gravada.
+4. Recarregue o programa e confira as linhas e o total.
+
+O parlamentar errado continua cadastrado, porque não existe excluir parlamentar. Num programa já
+disponibilizado não há lápis, e esse caminho não foi testado: pare e pergunte.
+
 ## Ao terminar, informe
 
 - Código e nome do programa
@@ -108,5 +126,6 @@ mas **não** cobre o Disponibilizar.
 | ER148 ao disponibilizar | GND4 informado sem categoria de Investimento. Edite o beneficiário e deixe GND4 vazio, ou marque a categoria de Investimento. |
 | Lupa do parlamentar não acha nada | Parlamentar não cadastrado, ou ano/código diferente. Volte ao passo 1. |
 | "Confirmar" do beneficiário desabilitado | Faltou clicar numa das lupas (parlamentar ou CNPJ). |
+| AT002 cita outra emenda | A tabela mudou de ordem depois do "Salvar Rascunho". Clique "Não" e use a lixeira pela linha (seletor com o código da emenda). |
 | Sessão caiu no meio | Novo login (usuário). Abra o programa pelo código em Gerenciar Programa (lápis). Não crie outro. |
 | Programa duplicado | Antes de "Incluir", pesquise em Gerenciar Programa pelo nome ou pela emenda. |
