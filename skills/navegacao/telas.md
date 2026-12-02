@@ -37,9 +37,12 @@ de ação à direita.
   Ano, Situação, Nome do Programa, Tipo de Instrumento, Parceria/Normativo, Categoria de Despesa,
   Proposta Recebida em Sistema Externo?, Tags ("Recebimento de Propostas Não Iniciado" / "Recebendo
   Propostas"). Botões "Limpar", "Pesquisar".
-- Tabela: Código do Programa (+ tag "Recebendo", "Encerrado", "Integração"), Nome do Programa, Ente
-  Repassador / Concedente, Situação ("Em Elaboração", "Disponibilizado"), Ações (lápis = editar, só "Em
-  Elaboração"; olho = detalhamento).
+- Tabela: Código do Programa (+ tag "Recebendo", "Não Iniciado", "Encerrado", "Integração"), Nome do Programa, Ente
+  Repassador / Concedente, Situação ("Em Elaboração", "Disponibilizado"), Ações (lápis = editar; olho =
+  detalhamento). O lápis continua no programa "Disponibilizado" quando o vínculo ativo é a unidade dona
+  do programa (treinamento 2.39.2). Em produção, com o vínculo "ESTADO DE RORAIMA - G E R", um programa
+  da SECULT só mostrou o olho, embora o perfil tivesse `PROGRAMA_ATOS_EDITAR`. Sem lápis, confira o
+  vínculo ativo antes de concluir que o programa não se edita.
 
 ## Programa: aba Dados
 
@@ -145,6 +148,19 @@ cláusula suspensiva.
 **Disponibilizar** (rodapé): mostra o AT008 (irreversível). Sucesso: "(IN001) Disponibilização
 realizado(a) com sucesso!" e volta para Gerenciar Programa com Situação "Disponibilizado" e tag
 "Recebendo".
+
+As pendências só aparecem depois do "Sim" no AT008. O "Salvar Rascunho" aceita o programa incompleto.
+No treinamento, a primeira tentativa deu ER013 com "Campo obrigatório" no Público-Alvo (aba Dados); a
+segunda, depois de preenchê-lo, trouxe juntas "(ER001) Norma obrigatório(a).", "(ER001) Resultado
+Esperado obrigatório(a)." e o ER098 (conta "Bancária" exigida pelo normativo).
+
+**Edição do programa disponibilizado** (lápis, treinamento 2.39.2): o rodapé tem só "Voltar" e "Salvar"
+("(IN001) Alteração realizado(a) com sucesso!"); cada "Salvar" grava direto no programa público. Na aba
+Beneficiários e Contas, o radio de emenda fica desabilitado, mas dá para incluir e excluir beneficiário
+parlamentar, mexer nas contas e mudar o período de recebimento. Levar o início do período para o
+futuro tira o programa do recebimento: a lista passa a mostrar a tag "Não Iniciado". Com proposta já
+recebida, a edição não foi testada. Os dados do programa trazem regras de edição por campo com a chave
+`DISP_SEM_PROPOSTA` ("disponibilizado sem proposta"), sinal de que a edição muda quando há proposta.
 
 ## Detalhamento do Programa
 
