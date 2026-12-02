@@ -91,12 +91,25 @@ Botões: na inclusão, "Salvar Rascunho"; na edição, "Salvar Rascunho" e "Disp
      em [Parlamentar Estadual](#parlamentar-estadual).
   2. Código da Emenda (texto).
   3. CNPJ (máscara `00.000.000/0000-00`) + **lupa** → vira "Beneficiário: <CNPJ> - <razão social>". Se
-     der ER039, a OSC não está cadastrada (ver [Terceiro Setor](#terceiro-setor-osc)).
+     der ER039, a OSC não está cadastrada (ver [Terceiro Setor](#terceiro-setor-osc)). Digitando o CNPJ
+     tecla a tecla (`slowly:true`), a pesquisa disparou sozinha no 14º dígito, sem clicar na lupa.
   4. "Valores GND do Beneficiário Parlamentar": GND3 - Custeio (R$) e GND4 - Investimento (R$), ambos
      opcionais; Valor Total é calculado. Preencha **só** o GND que a emenda tem e deixe o outro vazio.
   5. "Confirmar" (só habilita com parlamentar + CNPJ válidos).
 - Tabela: Beneficiário / Emenda Parlamentar / Tipo Emenda / GND (R$) / Valor Total (R$) / Ações (lápis,
-  olho, lixeira), com total no rodapé.
+  olho, lixeira), com total no rodapé. A coluna Emenda Parlamentar mostra "<ano>.<código do
+  parlamentar>.<código da emenda> - <nome do parlamentar>" com o nome atual do cadastro: se o nome do
+  parlamentar for editado, a linha passa a mostrar o nome novo. Um GND deixado em branco no modal aparece
+  como "0,00" na linha.
+- Lixeira (botão "Excluir" da linha): abre o diálogo "Excluir Beneficiário de Emenda Parlamentar?" com
+  "(AT002) Deseja confirmar a exclusão do Emenda/Beneficiário: <emenda> - <parlamentar> - <razão social> ?"
+  e os botões "Não" e "Sim". Leia a emenda citada antes do "Sim". Depois de um "Salvar Rascunho" a tabela
+  se redesenha e pode inverter a ordem das linhas; no treinamento, uma referência de snapshot anterior ao
+  salvamento abriu o AT002 da outra linha. Clique pela linha, por exemplo
+  `role=row[name=/2026\.9901\.9901/] >> role=button[name="Excluir"]`.
+- O "Sim" do AT002 só tira a linha da tela: o navegador não manda nenhuma requisição ao servidor. A
+  exclusão, assim como a inclusão, só fica gravada no "Salvar Rascunho" ("(IN001) Alteração realizado(a)
+  com sucesso!"). Recarregue o programa para conferir.
 - **Anexos (Opcional)**: mesma tabela e mesmo modal da aba Dados.
 
 ## Programa: demais abas
@@ -165,7 +178,8 @@ realizado(a) com sucesso!" e volta para Gerenciar Programa com Situação "Dispo
 
 - Menu: ☰ > Gestão da Parceria > Parlamentar Estadual (o item depende do perfil; se faltar, use a URL).
   Consulta: `/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta`.
-- Filtros: Ano, UF (vem com a UF do vínculo), Código do Parlamentar, Tipo, Nome. Vazio dá AT001.
+- Filtros: Ano, UF (vem com a UF do vínculo), Código do Parlamentar, Tipo, Nome. Vazio dá AT001. O
+  filtro de código compara o valor inteiro: "990" não encontra o 9901.
 - Tabela: Ano / UF / Código do Parlamentar / Tipo / Nome / Ações (Editar, Visualizar). O cadastro é
   por **ano**.
 - Inclusão ("Incluir"): `/atos-prep/parlamentar-estadual/edicao`. Campos: Ano, UF (travado na UF do
@@ -173,12 +187,14 @@ realizado(a) com sucesso!" e volta para Gerenciar Programa com Situação "Dispo
   (Opcional). Botão "Salvar".
 - Edição (botão "Editar" na lista): `/atos-prep/parlamentar-estadual/edicao/<id>`, título "Editar Parlamentar
   Estadual", abas **Dados | Histórico**. **Só Nome e E-mail são editáveis.** Ano e Código são `readonly`
-  e UF e Tipo `disabled`, sempre, com ou sem emenda ligada (treinamento 2.39.2, testado salvando). Atenção:
+  e UF e Tipo `disabled`, sempre: com emenda ligada e também depois de a emenda sair do programa
+  (treinamento 2.39.2, testado salvando nos dois casos). Atenção:
   o snapshot do Playwright não mostra `readonly`, então Ano e Código parecem editáveis; `browser_type`
   neles dá timeout ("element is not editable"). Rodapé "Voltar", "Salvar" ("(IN001) Alteração
   realizado(a) com sucesso!").
-- Com emenda já ligada (beneficiário parlamentar num programa), a edição do Nome é aceita normalmente e
-  não há aviso.
+- Com ou sem emenda ligada (beneficiário parlamentar num programa), a edição do Nome é aceita sem aviso.
+  Trocar o parlamentar de uma emenda é outro fluxo, feito no programa: ver
+  `transferegov:programa-emenda`, seção "Trocar o parlamentar de uma emenda".
 - **Não existe excluir** parlamentar estadual: nenhum botão na lista ou na edição, e nenhum perfil do
   catálogo tem essa operação (`perfis.md`). Ano, Código, Tipo ou UF errados **não se corrigem**: cadastre
   um novo registro certo e peça ao suporte do Transferegov a remoção do errado.
