@@ -63,7 +63,8 @@ Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envi
 4. **Incluir Proposta > Dados Básicos.**
    - Escolha primeiro **Ente Repassador/Concedente**, depois **Programa**: o resto do formulário muda
      com o programa.
-   - Categoria de Despesa: clique no **rótulo** do checkbox, não na caixa.
+   - Categoria de Despesa: clique no **rótulo** do checkbox, não na caixa. Se o programa autoriza uma
+     categoria só, ela já vem marcada e travada.
    - Público-Alvo, Resultados Esperados e Anexos usam "Adicionar" (modais em `telas.md`). Anexo:
      "Selecione os arquivos" + `browser_file_upload` com caminho absoluto, Tipo de Anexo, Descrição,
      "Confirmar".
@@ -82,12 +83,19 @@ Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envi
      opção pelo papel (`role=option[name=/^33903606/]`), porque a lista se redesenha a cada tecla.
      Códigos: `transferegov:listas`.
    - Cronogramas e Quadro Resumo: confira Valor Total, Planejamento de Gastos e Saldo a Registrar.
+   - Valor Unitário e Quantidade do item têm máscara de 4 casas decimais: digite os centavos e as
+     casas extras (R$ 1.000 = "10000000"; quantidade 1 = "10000") e confira o Total.
    - Cronogramas também tem "Distribuição dos Recursos de Repasse": escolha a emenda do programa e
-     "Adicionar". Sem ela o envio dá ER206; sem desembolso até o Saldo a Registrar zerar, ER079.
+     "Adicionar". Sem ela o envio dá ER206; sem desembolso até o Saldo a Registrar zerar, ER079. A
+     seção só aparece depois que o desembolso entra. O GND mostra o saldo livre da emenda (ex.
+     "GND3 - Custeio (R$ 1.000,00)").
    - Rodapé: "Estornar Início", "Salvar", "Enviar para Análise" (mesma regra de confirmação do passo 8).
 6. **Dados Bancários:** uma linha por emenda e categoria de conta, com coluna OPP e botão "Edição
    Simples": Banco, UF, Agência, "Salvar" e "Sim" no "Confirmar Município". Banco e agência vêm do
-   usuário. Sem eles o envio dá ER126.
+   usuário. Sem eles o envio dá ER126. Escolher a agência preenche o Município. Depois do IN001 a linha
+   fica "Aguardando Solicitação de Abertura de Conta" e OPP "Sim". No Playwright, as etapas no topo do
+   modal (Solicitação de Abertura, Abertura, Regularização, Encerramento) também têm papel `option`:
+   escolha opções só dentro de `ng-dropdown-panel`.
 7. **Conferência.** "Salvar Rascunho" e mostre um resumo (valores, categorias, anexos obrigatórios,
    totais do plano).
 8. **Enviar para Análise.** O sistema **não pede confirmação**: o clique já envia. Por isso, antes de
@@ -105,7 +113,11 @@ Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envi
     situação vira "Em Análise (Proposta e Plano de Trabalho Em Complementação)", os campos abrem e o
     rodapé fica "Voltar", "Estornar Início", "Salvar" e "Enviar para Análise". Corrija o que o
     parecer pede, salve e reenvie com a mesma regra de confirmação do passo 8. Situação depois do
-    reenvio: "Em Análise (Proposta e Plano de Trabalho Enviados para Análise)".
+    reenvio: "Em Análise (Proposta e Plano de Trabalho Enviados para Análise)". Se o resultado foi
+    "Proposta Aprovada e Complementação do Plano de Trabalho Solicitada", só o Plano de Trabalho abre (a
+    aba Proposta fica bloqueada) e as situações dizem "Proposta Aprovada e Plano de Trabalho ...".
+11. **Rejeitada**: para o recebedor fica tudo bloqueado, só com "Voltar". Não há recurso nem botão
+    para inativar. Uma proposta nova no mesmo programa recebe de volta o saldo da emenda.
 
 ## Ao terminar, informe
 
