@@ -21,8 +21,8 @@ Enviada para Análise ──Iniciar Análise──> Proposta Em Análise ──I
 ```
 
 Tudo nesta skill foi testado no treinamento 2.39.2 com uma proposta fictícia: iniciar, registrar
-análises, encaminhar para complementação, desfazer o encaminhamento e concluir com aprovação. Só a
-rejeição não foi executada. Perfil exigido: "Gestor Repassador - Atos Preparatórios - nível 1" (único com
+análises, encaminhar para complementação, desfazer o encaminhamento, concluir com aprovação, concluir
+com rejeição e estornar a conclusão. Perfil exigido: "Gestor Repassador - Atos Preparatórios - nível 1" (único com
 "Realizar Análise"; ver `navegacao/perfis.md`).
 
 ## Passo 0: reúna os dados
@@ -34,7 +34,7 @@ Peça, **numa pergunta só**:
 | Código da parceria | Formato `AAAA-NNNNNNNN`. |
 | Número do processo SEI do repassador | Obrigatório para iniciar (IN005). Formato aceito no treinamento: `99999.000001/2026-01`. |
 | Tipo(s) de análise | Habilitação, Técnica, Jurídica, Financeira, Mérito. Uma análise por registro ou várias marcadas juntas. |
-| Resultado de cada análise | Aprovada, Rejeitada ou Complementação solicitada. **Quem decide é o usuário.** |
+| Resultado de cada análise | Aprovada, Rejeitada ou Complementação solicitada. Com o plano junto, há uma quarta opção: "Proposta Aprovada e Complementação do Plano de Trabalho Solicitada". **Quem decide é o usuário.** |
 | Parecer (texto) | **Escrito ou aprovado pelo usuário.** Não redija parecer por conta própria; se o usuário pedir um rascunho, mostre e espere a aprovação do texto. |
 | Responsáveis e anexos da análise | Normalmente o próprio usuário já vem listado como responsável. |
 
@@ -49,6 +49,8 @@ Peça, **numa pergunta só**:
    IN005. Preencha e "Salvar". O "Salvar" pode demorar alguns segundos: espere o banner "(IN001) Edição
    do Número do Processo SEI realizado(a) com sucesso!" antes de clicar de novo. Situação: "Em Análise
    (Proposta Em Análise)". **Depois disso o recebedor não consegue mais usar o "Estornar Envio".**
+   Num segundo início (depois de um estorno ou de uma complementação), o sistema não pede o número
+   SEI de novo.
 4. **"Incluir Análise"** (modal "Inclusão da Análise da Parceria"): Tipo de Análise (checkboxes; clique
    no rótulo), Fase da Análise (leitura, "Proposta"), Resultado da Análise, Parecer (5000), Responsáveis
    pela Análise, Anexos (Opcional). Mostre ao usuário o que vai gravar e espere o "ok". "Salvar" →
@@ -65,12 +67,16 @@ Peça, **numa pergunta só**:
      aparecem as abas Plano de Trabalho e Dados Bancários e o rodapé passa a ter só "Estornar Conclusão
      da Análise". A vez passa ao recebedor (plano de trabalho, em `transferegov:proposta`). Se o
      plano veio junto com a proposta (programa sem dispensa), a Fase da Análise é "Proposta e Plano
-     de Trabalho" e a conclusão leva direto à situação "Aprovada", com o mesmo rodapé.
+     de Trabalho" e a conclusão leva direto à situação "Aprovada", com o mesmo rodapé. Com uma
+     análise Rejeitada, a conclusão leva à situação "Rejeitada", também só com "Estornar Conclusão
+     da Análise". A rejeição solta o programa: as emendas voltam a ter lixeira (ver
+     `transferegov:programa-emenda`).
    - **Estornar Início**: sem diálogo, volta para "... Enviada(s) para Análise". Com análise registrada
      dá ER082: antes é preciso "Excluir Análise" (botão da linha no Histórico de Análises, AT003).
      Peça confirmação ao usuário antes de cada um.
    - **Estornar Conclusão da Análise**: sem diálogo, volta para "Em Análise (... em Análise)" com os
-     botões de análise de novo. Peça confirmação antes.
+     botões de análise de novo. Vale também para a rejeição, e aí o programa volta a ficar travado
+     como programa com proposta. Peça confirmação antes.
    - **Depois de encaminhar para complementação**, o repassador só tem "Estornar Envio" (sem diálogo):
      ele desfaz o encaminhamento e volta para "Proposta Em Análise", com os botões de análise de novo.
 6. **Verifique** a situação no cabeçalho e o "Histórico de Análises".
@@ -78,10 +84,14 @@ Peça, **numa pergunta só**:
 ## Complementação: o que o recebedor vê
 
 Na 2.39.2, depois do "Encaminhar para Complementação", o recebedor vê a situação "Em Análise (Proposta
-Enviada para Complementação)" e lê o parecer na aba Análise ("Detalhar Análise" → "Detalhamento da
-Análise da Proposta"). Os campos da proposta ficaram **bloqueados** e não apareceu botão de resposta.
-Como o recebedor responde à complementação **não foi descoberto**: não prometa ao usuário que a OSC vai
-conseguir editar; oriente a confirmar com o suporte ou com quem opera o programa.
+Enviada para Complementação)" (com o plano junto: "Proposta e Plano de Trabalho Enviado para
+Complementação") e lê o parecer na aba Análise ("Detalhar Análise" → "Detalhamento da Análise da
+Proposta"). Os campos chegam **bloqueados**, e o rodapé tem "Voltar", "Salvar" e **"Iniciar
+Complementação"**. Esse botão grava sem diálogo (IN001), muda a situação para "Em Análise (Proposta e
+Plano de Trabalho Em Complementação)" e libera os campos, com o rodapé "Voltar", "Estornar Início",
+"Salvar" e "Enviar para Análise". O reenvio também não tem diálogo e leva a "Em Análise (Proposta e
+Plano de Trabalho Enviados para Análise)". Aí o repassador recomeça pelo "Iniciar Análise" (sem novo
+número SEI). Testado no treinamento com o plano junto da proposta.
 
 ## Ao terminar, informe
 
@@ -97,6 +107,7 @@ conseguir editar; oriente a confirmar com o suporte ou com quem opera o programa
 | ER021 ao abrir a parceria | Vínculo errado (o login pode cair em outro vínculo). Troque pelo avatar. |
 | ER090 ao concluir | Falta análise de um tipo exigido (a mensagem diz qual). Inclua e conclua de novo. |
 | Sem botões de análise, só "Estornar Envio" | A proposta está encaminhada para complementação. "Estornar Envio" desfaz (pergunte antes). |
+| Situação "Rejeitada", só "Estornar Conclusão da Análise" | A análise foi concluída com rejeição. O estorno (sem diálogo) volta para "em Análise" e trava o programa de novo. Pergunte antes. |
 | ER082 no "Estornar Início" | Há análise registrada depois do início. Exclua a análise (AT003) só se o usuário pedir; depois estorne. |
 | Sem botão "Iniciar Análise" | Aberta pelo olho (leitura) em vez do lápis, ou proposta ainda não enviada. |
 | Diálogo do processo SEI não fecha | O "Salvar" ainda está processando. Espere o IN001; não clique de novo nem troque o número. |
