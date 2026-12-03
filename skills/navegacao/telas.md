@@ -41,8 +41,10 @@ de ação à direita.
   Repassador / Concedente, Situação ("Em Elaboração", "Disponibilizado"), Ações (lápis = editar; olho =
   detalhamento). O lápis continua no programa "Disponibilizado" quando o vínculo ativo é a unidade dona
   do programa (treinamento 2.39.2). Em produção, com o vínculo "ESTADO DE RORAIMA - G E R", um programa
-  da SECULT só mostrou o olho, embora o perfil tivesse `PROGRAMA_ATOS_EDITAR`. Sem lápis, confira o
-  vínculo ativo antes de concluir que o programa não se edita.
+  da SECULT só mostrou o olho, embora o perfil tivesse `PROGRAMA_ATOS_EDITAR`. Em 03/12/2026 o usuário
+  ganhou um vínculo com a própria SECULT (perfil Gestor Repassador - Atos Preparatórios - Nível 1) e,
+  nele, o mesmo programa mostrou o lápis, e a aba Beneficiários e Contas mostrou o "+" e a lixeira.
+  Sem lápis, confira o vínculo ativo antes de concluir que o programa não se edita.
 
 ## Programa: aba Dados
 
@@ -208,19 +210,24 @@ Elaboração" mantém a regra de programa com proposta.
 - Menu: ☰ > Gestão da Parceria > Parlamentar Estadual (o item depende do perfil; se faltar, use a URL).
   Consulta: `/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta`.
 - Filtros: Ano, UF (vem com a UF do vínculo), Código do Parlamentar, Tipo, Nome. Vazio dá AT001. O
-  filtro de código compara o valor inteiro: "990" não encontra o 9901.
+  filtro de código compara o valor inteiro: "990" não encontra o 9901. Pelo mesmo motivo, "1" e "01"
+  são códigos diferentes: combine o formato com o usuário antes do primeiro cadastro.
+- A lista pagina de 10 em 10. Para conferir um cadastro, filtre pelo código em vez de procurar a linha
+  na primeira página.
 - Tabela: Ano / UF / Código do Parlamentar / Tipo / Nome / Ações (Editar, Visualizar). O cadastro é
   por **ano** e **UF**, não por unidade: a tabela não tem coluna de unidade, e em produção (02/12/2026) o
   vínculo "ESTADO DE RORAIMA - G E R" listou um parlamentar incluído antes, em outra sessão de cadastro.
 - **"Editar" depende do perfil.** Em produção, com o vínculo "ESTADO DE RORAIMA - G E R", a lista só
   mostrou "Visualizar", inclusive nos registros que o próprio usuário acabara de incluir, mas "Incluir"
-  funcionou. Nesse caso uma inclusão errada só se corrige pedindo ao suporte. Confira a coluna Ações
-  **antes** de incluir.
+  funcionou. Nesse caso uma inclusão errada só se corrige pedindo ao suporte. Em 03/12/2026, com o mesmo
+  vínculo e o mesmo usuário, a lista já mostrava "Editar", e a troca de nome gravou com IN001. Não se
+  sabe o que mudou (talvez o perfil). Confira a coluna Ações **antes** de incluir, a cada sessão.
 - Para saber se um código já existe, preencha o filtro "Código do Parlamentar" e "Pesquisar": aparece a
   linha ou o AT001. Lendo a tabela por script, use `getByRole('cell')` (as células não são `<td>`).
 - Inclusão ("Incluir"): `/atos-prep/parlamentar-estadual/edicao`. Campos: Ano, UF (travado na UF do
   ente), Código (texto livre, ex. "01", "11"), Tipo (**Individual, Bancada ou Comissão**), Nome, E-mail
-  (Opcional). Botão "Salvar".
+  (Opcional). Botão "Salvar". Depois do IN001 a tela **continua em "Incluir"**, com os campos vazios, e
+  não mostra o registro gravado: confira pela consulta, filtrando pelo código.
 - Edição (botão "Editar" na lista): `/atos-prep/parlamentar-estadual/edicao/<id>`, título "Editar Parlamentar
   Estadual", abas **Dados | Histórico**. **Só Nome e E-mail são editáveis.** Ano e Código são `readonly`
   e UF e Tipo `disabled`, sempre: com emenda ligada e também depois de a emenda sair do programa
@@ -229,6 +236,8 @@ Elaboração" mantém a regra de programa com proposta.
   neles dá timeout ("element is not editable"). Rodapé "Voltar", "Salvar" ("(IN001) Alteração
   realizado(a) com sucesso!").
 - Com ou sem emenda ligada (beneficiário parlamentar num programa), a edição do Nome é aceita sem aviso.
+  O nome novo aparece na hora nos programas que usam o parlamentar: em produção (03/12/2026), renomear o
+  código 9 mudou a linha da emenda para "2026.9.118 - <nome novo>", sem mexer em valores, período ou conta.
   Trocar o parlamentar de uma emenda é outro fluxo, feito no programa: ver
   `transferegov:programa-emenda`, seção "Trocar o parlamentar de uma emenda".
 - **Não existe excluir** parlamentar estadual: nenhum botão na lista ou na edição, e nenhum perfil do
