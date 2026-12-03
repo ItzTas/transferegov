@@ -63,8 +63,14 @@ Peça, **numa pergunta só**:
      Aprovada ou Rejeitada."); registre o tipo pedido e conclua de novo. Com análises aprovadas, a
      situação vira "Em Análise (**Proposta Aprovada e Plano de Trabalho Enviado para Elaboração**)",
      aparecem as abas Plano de Trabalho e Dados Bancários e o rodapé passa a ter só "Estornar Conclusão
-     da Análise". A vez passa ao recebedor (plano de trabalho, em `transferegov:proposta`).
-   - **Estornar Início**: volta para "Proposta Enviada para Análise". Diálogo **não visto**.
+     da Análise". A vez passa ao recebedor (plano de trabalho, em `transferegov:proposta`). Se o
+     plano veio junto com a proposta (programa sem dispensa), a Fase da Análise é "Proposta e Plano
+     de Trabalho" e a conclusão leva direto à situação "Aprovada", com o mesmo rodapé.
+   - **Estornar Início**: sem diálogo, volta para "... Enviada(s) para Análise". Com análise registrada
+     dá ER082: antes é preciso "Excluir Análise" (botão da linha no Histórico de Análises, AT003).
+     Peça confirmação ao usuário antes de cada um.
+   - **Estornar Conclusão da Análise**: sem diálogo, volta para "Em Análise (... em Análise)" com os
+     botões de análise de novo. Peça confirmação antes.
    - **Depois de encaminhar para complementação**, o repassador só tem "Estornar Envio" (sem diálogo):
      ele desfaz o encaminhamento e volta para "Proposta Em Análise", com os botões de análise de novo.
 6. **Verifique** a situação no cabeçalho e o "Histórico de Análises".
@@ -91,6 +97,7 @@ conseguir editar; oriente a confirmar com o suporte ou com quem opera o programa
 | ER021 ao abrir a parceria | Vínculo errado (o login pode cair em outro vínculo). Troque pelo avatar. |
 | ER090 ao concluir | Falta análise de um tipo exigido (a mensagem diz qual). Inclua e conclua de novo. |
 | Sem botões de análise, só "Estornar Envio" | A proposta está encaminhada para complementação. "Estornar Envio" desfaz (pergunte antes). |
+| ER082 no "Estornar Início" | Há análise registrada depois do início. Exclua a análise (AT003) só se o usuário pedir; depois estorne. |
 | Sem botão "Iniciar Análise" | Aberta pelo olho (leitura) em vez do lápis, ou proposta ainda não enviada. |
 | Diálogo do processo SEI não fecha | O "Salvar" ainda está processando. Espere o IN001; não clique de novo nem troque o número. |
 | Checkbox de Tipo de Análise não marca | Clique no rótulo. |
