@@ -26,7 +26,7 @@ Peça ao usuário, **numa pergunta só**, o que faltar:
 
 | Dado | Exemplo (sessão de referência) |
 |---|---|
-| Código, nome e tipo do parlamentar; ano | 11, nome do deputado, Individual, 2026. Vêm da planilha/painel de emendas do usuário. Não presuma o nome a partir do código. Em RR (emendas de 2026), o código é a **linha do parlamentar na tabela de emendas** (Indicação × Ind./Col. Impositiva × Col. Não Impositiva), sem contar a linha da comissão; a Comissão de Orçamento, Fiscalização Financeira, Tributação e Controle é sempre **100**, Tipo **Comissão** (autora das emendas coletivas). **Não** use a ordem alfabética de uma lista "INDICAÇÃO" com todos os deputados: ela inclui quem não tem emenda e dá códigos errados. Confirme com o usuário de qual tabela vem o código antes de cadastrar. |
+| Código, nome e tipo do parlamentar; ano | 11, nome do deputado, Individual, 2026. Vêm da planilha/painel de emendas do usuário. Não presuma o nome a partir do código. Em RR (emendas de 2026), o código é a **linha do parlamentar na tabela de emendas** (Indicação × Ind./Col. Impositiva × Col. Não Impositiva), sem contar a linha da comissão; a Comissão Mista de Orçamento, Fiscalização Financeira, Tributação e Controle (nome usado no Diário da ALE-RR) é sempre **100**, Tipo **Comissão** (autora das emendas coletivas). **Não** use a ordem alfabética de uma lista "INDICAÇÃO" com todos os deputados: ela inclui quem não tem emenda e dá códigos errados. Confirme com o usuário de qual tabela vem o código antes de cadastrar. |
 | Número da emenda | 118 |
 | CNPJ do beneficiário | CNPJ da OSC, no formato 00.000.000/0000-00 |
 | Valores: GND3 (custeio) e/ou GND4 (investimento) | GND3 R$ 190.000,00, sem GND4 |
@@ -43,6 +43,31 @@ Peça ao usuário, **numa pergunta só**, o que faltar:
 
 Não invente texto de Objetivo/Problema. Leia o processo SEI indicado pelo usuário com o MCP do SEI e
 mostre o rascunho antes de usar.
+
+### Conferir os parlamentares na fonte oficial (RR)
+
+Parlamentar estadual não se exclui (`navegacao/telas.md`), então confira a lista do usuário antes de
+cadastrar. Para a LOA 2026 de Roraima, duas fontes públicas trazem os autores das emendas:
+
+- **Portal da Transparência da ALE-RR** (`transparencia.al.rr.leg.br`) > Planejamento > LOA >
+  "Emendas Parlamentares ao Orçamento". A pasta "Emendas Individuais" tem uma subpasta por deputado
+  (24 em 2026); a pasta "Emendas de Comissão" tem as da comissão.
+- **Diário da ALE-RR** (`diarios.al.rr.leg.br`, com busca no texto). A edição 4574, de 16/01/2026,
+  publica os 397 formulários de emenda ao PL 282/25 (LOA 2026): nº 1 a 138 dos 24 deputados, em ordem
+  alfabética, e nº 139 a 397 da Comissão Mista. O PDF baixa por
+  `https://diarios.al.rr.leg.br/api/v1/portal/diarios/<id>/pdf` (a 4574 é o id 26); o link de
+  `wp-content/uploads` devolve HTML. Cada formulário diz o autor ("AUTORIA"), o número da emenda, a
+  ação, a fonte e o valor.
+
+Busca externa sempre numa aba nova e isolada (`isolatedContext`), nunca na aba logada do Transferegov:
+navegar a aba logada para outro site perde o formulário que estiver aberto.
+
+Use a grafia do Diário e da página oficial do deputado (al.rr.leg.br/deputados/...), não a de notícias.
+Em 2026 isso deu "Angela Águida Portella" e "Eder Lourinho", sem acento no primeiro nome.
+
+O número da emenda que o usuário informa pode não bater com a numeração do Diário (em 2026, a "Emenda
+118" do programa 2026-00078 é do Eder no Transferegov, mas a nº 118 do Diário é de outro deputado).
+Mostre a diferença uma vez e siga a decisão do usuário: o número costuma vir da secretaria.
 
 **Programa existente:** se o usuário pedir para usar um programa que já existe, abra-o em Gerenciar
 Programa. Se estiver "Disponibilizado" e tiver lápis, a edição só tem "Salvar" e grava direto no programa
