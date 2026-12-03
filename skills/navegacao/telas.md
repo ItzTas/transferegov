@@ -59,8 +59,8 @@ de ação à direita.
 | Ente Superior / Ente Repassador/Concedente | leitura | Vêm do vínculo ativo. |
 | Nome Fantasia do Programa | texto | Ex. visto: "2425 FOMENTO À DIFUSÃO CULTURAL - Emenda 118". |
 | Ano | texto | Pré-preenchido com o ano corrente. |
-| Tipo de Instrumento | select pesquisável | Ex.: "Termo de Fomento". Outras opções não vistas. |
-| Parceria/Normativo | select | Ex.: "Termo de Fomento / Decreto Estadual nº 40.317-E, de 24 de março de 2026". Preenche "Categoria" sozinho ("Transferências Discricionárias Voluntárias"). |
+| Tipo de Instrumento | select pesquisável | Só os tipos que o ente do vínculo tem parametrizados (ver abaixo). No treinamento: RR tem Convênio, Termo de Fomento e Transferências Especiais; AC tem seis. |
+| Parceria/Normativo | select | Fica travado até escolher o Tipo de Instrumento. Ex.: "Termo de Fomento / Decreto Estadual nº 40.317-E, de 24 de março de 2026". Preenche "Categoria" sozinho ("Transferências Discricionárias Voluntárias"). |
 | Categoria de Despesa | checkboxes | Custeio: Materiais, Serviços, Serviços de Reforma. Investimento: Equipamentos, Obra, Serviços de Engenharia. **Precisa casar com os GND dos beneficiários** (ver ER148). |
 | Origem de Recurso | select com checkbox | "Repasse", "Terceiros - Nacional", "Terceiros - Internacional". |
 | Valor Global do Programa (Opcional) | número | |
@@ -76,6 +76,36 @@ de ação à direita.
 | Anexos (Opcional) | tabela + "+" | Abre o [modal Anexo](#modal-anexo-e-limites-de-arquivo). |
 
 Botões: na inclusão, "Salvar Rascunho"; na edição, "Salvar Rascunho" e "Disponibilizar".
+
+### Tipo de Instrumento e Parceria/Normativo travados
+
+A tela trava cada um desses dois selects em dois casos (regra lida no código da tela e conferida no
+treinamento 3.1.0, nos cinco vínculos estaduais da conta de teste):
+
+1. **A lista de opções veio vazia.** Os tipos vêm de
+   `GET /ep/api/atos-prep/cadastros/tipos-instrumento?idUnidade=<ente do vínculo>`, e as parcerias de
+   `.../parametrizacao-esteira/listar?idTipoInstrumento=<tipo>&idUnidade=<ente>`. As duas listas saem
+   da **parametrização da parceria**: cada par tipo + normativo é ativado para entes específicos
+   (`todasUnidadesHabilitadas`, com a opção de estender aos subordinados ou vinculados). No treinamento,
+   cada parametrização habilitava só o ente principal do estado (ex. "ESTADO DE RORAIMA - G E R"), sem
+   os subordinados, exceto a de Transferência Especial do RN. Então:
+   - Parceria/Normativo fica travado até escolher o Tipo de Instrumento. É o normal, não é erro. Trocar
+     o tipo limpa a parceria.
+   - Num vínculo cujo ente não está habilitado em nenhuma parametrização (por exemplo, uma secretaria
+     quando a parametrização só cobre o governo do estado), o Tipo de Instrumento vem vazio e travado.
+     Esse caso **não foi reproduzido**: a conta de teste só tinha vínculos de governo do estado.
+   - Quem cadastra a parametrização é o perfil administrativo da plataforma, em Administrativo >
+     "Gerenciar Parametrização da Parceria" (`/ep-cadastro-web/administrativo/parametrizacao-esteira`).
+     A conta de repassador do treinamento não vê esse item. Se faltar opção, o caminho é pedir ao
+     gestor da plataforma que habilite o ente; a tela do programa não resolve.
+2. **O servidor proíbe editar.** O programa vem com `permissoesEdicaoCampo`. Num programa
+   **Disponibilizado**, `tipoInstrumento` e `parametrizacaoEsteira` vêm com `permitirEditar:false`
+   (chave `DISP_SEM_PROPOSTA`), **mesmo sem proposta**, e os dois ficam travados com o valor salvo.
+   Em Elaboração, os dois ficam livres. Escolha tipo e parceria certos antes de disponibilizar.
+
+**Mandato do ente não trava esses campos.** No treinamento, o mandato do ente de MG foi encerrado na
+véspera (sem mandato vigente) e a inclusão de programa seguiu com o tipo e a parceria selecionáveis,
+sem mensagem. O mandato só entra na lista de responsáveis que assinam o instrumento.
 
 ## Programa: aba Beneficiários e Contas
 
