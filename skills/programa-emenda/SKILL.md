@@ -125,7 +125,8 @@ Disponibilizar.
 ## Trocar o parlamentar de uma emenda
 
 Se só o nome do parlamentar está errado, edite o nome em Parlamentar Estadual; a edição é aceita mesmo
-com emenda ligada e a linha do programa passa a mostrar o nome novo. Código, Ano, Tipo e UF não se
+com emenda ligada e a linha do programa passa a mostrar o nome novo. As propostas que usam a emenda também
+mostram o nome novo (Distribuição dos Recursos e Dados Bancários), até as rejeitadas. Código, Ano, Tipo e UF não se
 editam (`navegacao/telas.md`), então um parlamentar com código errado precisa ser trocado no programa.
 Testado no treinamento 2.39.2 com o programa em rascunho e também disponibilizado e recebendo propostas:
 
@@ -151,15 +152,28 @@ treinamento 2.39.2 com a proposta em rascunho, enviada, em análise e aprovada. 
 Elaboração" não devolve a lixeira. Antes de trocar, confira se o programa já tem proposta
 (`navegacao/telas.md`, edição do programa disponibilizado). Se tiver, pare e pergunte.
 
-**A rejeição solta o programa.** Com a análise concluída como "Rejeitada", a lixeira volta às
-linhas de emenda e a troca passa a ser possível. Estornar a conclusão trava de novo. O sistema não
-conta propostas nas situações "Rejeitada" e "Inativa" (a regra aparece no texto do ER112). Rejeitar
-é decisão do analista, com parecer: só sugira esse caminho se a proposta de fato não serve, e deixe
-o usuário decidir.
+**Qualquer proposta ativa trava o programa inteiro.** Um rascunho novo também conta, e a trava vale
+para todas as linhas de emenda, inclusive as que a proposta não usa.
+
+**A rejeição devolve a lixeira, mas a emenda usada não sai.** Com todas as propostas do programa
+rejeitadas, a lixeira volta às linhas de emenda. Só que excluir a linha de uma emenda que alguma
+proposta usou, mesmo rejeitada, não grava: o "Salvar" do rodapé recebe HTTP 500 do servidor
+(`PUT /ep/api/atos-prep/programa/<id>`), a tela não mostra mensagem nenhuma e a linha volta ao
+recarregar. Uma emenda que nenhuma proposta usou sai normalmente (IN001) e pode voltar depois com o
+mesmo código. Testado no treinamento 3.1.0, duas vezes, com uma linha de controle. Para o parlamentar
+errado, isso quer dizer: se uma proposta já usou a emenda dele, rejeitar a proposta **não** resolve
+a troca. Depois de cada exclusão, espere o IN001 e recarregue a aba para ver se a linha saiu de fato.
+
+O sistema não conta propostas nas situações "Rejeitada" e "Inativa" (a regra aparece no texto do
+ER112). Por isso uma proposta nova depois da rejeição recebe de volta o saldo inteiro da emenda, e aí
+o estorno da rejeição antiga dá ER093 (a soma passaria do valor da emenda). Rejeitar é decisão do
+analista, com parecer: não sugira rejeitar só para destravar o programa.
 
 **Valor da emenda com proposta.** O "Editar" da linha aceita aumentar o GND e também reduzir, desde
 que o valor novo não fique abaixo do que as propostas usam daquela emenda. Abaixo disso, o
-"Confirmar" do modal dá ER112. Uma emenda que nenhuma proposta usa aceita qualquer valor.
+"Confirmar" do modal dá ER112. Uma emenda que nenhuma proposta usa aceita qualquer valor. Zerar os
+dois GND dá ER209. Com só propostas rejeitadas na emenda, o valor desce até R$ 0,01, mas aí o estorno
+da rejeição dá ER093.
 
 ## Ao terminar, informe
 
