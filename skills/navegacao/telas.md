@@ -175,7 +175,14 @@ com o vínculo dono (outro vínculo dá ER026), devolve `permissoesEdicaoCampo`,
 (`chaveRegraEdicao`) por campo. Só `DISP_SEM_PROPOSTA` significa que não há proposta;
 `DISP_COM_PROPOSTA_SEM_APROVACAO` significa que há; `DISP_INSTRUMENTO_CELEBRADO_PROPOSTA_APROVADA`,
 que há uma aprovada. A proposta não tem "Excluir" na tela, e estornar a análise e o envio até "Em
-Elaboração" mantém a regra de programa com proposta.
+Elaboração" mantém a regra de programa com proposta. Já uma proposta **Rejeitada** não conta: com a
+única proposta rejeitada, a API volta a dar só `DISP_SEM_PROPOSTA` e as linhas de emenda voltam a ter
+lixeira. Estornar a conclusão da rejeição trava de novo.
+
+No "Editar" de uma linha de emenda, com proposta, o modal "Editar Beneficiário Parlamentar" mostra
+Código do Parlamentar, Nome, UF, Código da Emenda, Beneficiário e Tipo como texto, e só GND3 e GND4
+como campos. Reduzir o GND abaixo do que as propostas usam dá ER112 no "Confirmar". Depois do
+"Confirmar", a linha mostra o valor novo ao lado do antigo até o "Salvar" do rodapé.
 
 ## Detalhamento do Programa
 
