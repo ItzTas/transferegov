@@ -163,7 +163,8 @@ parlamentar, mexer nas contas e mudar o período de recebimento. Levar o início
 futuro tira o programa do recebimento: a lista passa a mostrar a tag "Não Iniciado".
 
 **Com proposta** (em qualquer situação, até rascunho), o lápis continua, mas a aba Beneficiários e
-Contas muda. As linhas de emenda ficam só com "Editar" (valores de GND) e "Visualizar", sem lixeira.
+Contas muda. As linhas de emenda ficam só com "Editar" (valores de GND) e "Visualizar", sem lixeira,
+todas elas, inclusive as que a proposta não usa.
 O "Adicionar" de beneficiário segue ativo, e a linha nova também perde a lixeira depois do "Salvar".
 O "Adicionar" das contas fica desabilitado e o período de recebimento continua editável. Depois de
 uma proposta **aprovada**, a aba Dados também trava: Categoria de Despesa, Público-Alvo, Resultados
@@ -175,14 +176,20 @@ com o vínculo dono (outro vínculo dá ER026), devolve `permissoesEdicaoCampo`,
 (`chaveRegraEdicao`) por campo. Só `DISP_SEM_PROPOSTA` significa que não há proposta;
 `DISP_COM_PROPOSTA_SEM_APROVACAO` significa que há; `DISP_INSTRUMENTO_CELEBRADO_PROPOSTA_APROVADA`,
 que há uma aprovada. A proposta não tem "Excluir" na tela, e estornar a análise e o envio até "Em
-Elaboração" mantém a regra de programa com proposta. Já uma proposta **Rejeitada** não conta: com a
-única proposta rejeitada, a API volta a dar só `DISP_SEM_PROPOSTA` e as linhas de emenda voltam a ter
-lixeira. Estornar a conclusão da rejeição trava de novo.
+Elaboração" mantém a regra de programa com proposta. Já uma proposta **Rejeitada** não conta: com só
+propostas rejeitadas, a API volta a dar `DISP_SEM_PROPOSTA` e as linhas de emenda voltam a ter
+lixeira. Estornar a conclusão da rejeição trava de novo. **A lixeira mente para a emenda usada:**
+excluir a linha de uma emenda que uma proposta rejeitada usou faz o "Salvar" receber HTTP 500, sem
+mensagem na tela, e nada grava (treinamento 3.1.0). Emenda nunca usada sai com IN001.
 
 No "Editar" de uma linha de emenda, com proposta, o modal "Editar Beneficiário Parlamentar" mostra
 Código do Parlamentar, Nome, UF, Código da Emenda, Beneficiário e Tipo como texto, e só GND3 e GND4
 como campos. Reduzir o GND abaixo do que as propostas usam dá ER112 no "Confirmar". Depois do
 "Confirmar", a linha mostra o valor novo ao lado do antigo até o "Salvar" do rodapé.
+
+O "Adicionar" de Beneficiários Parlamentares abre "Incluir Beneficiário Parlamentar": Código do
+Parlamentar + lupa (traz Nome, UF e Tipo), Código da Emenda, CNPJ + lupa, GND3, GND4 e Valor Total. O
+CNPJ tem máscara: preencher o campo de uma vez (`fill`) não habilita a lupa; digite tecla a tecla.
 
 ## Detalhamento do Programa
 

@@ -72,6 +72,8 @@ Para ensaiar um fluxo ou ver uma tela antes de mexer em produção:
   outros usuários do treinamento.
 - Para usar duas contas ao mesmo tempo (repassador e recebedor), abra a segunda numa aba com
   `browser_tabs` + `isolatedContext`.
+- A versão aparece ao lado do logo. Em 03/12/2026 o treinamento passou da 2.39.2 para a 3.1.0 no meio
+  de uma sessão, e por um tempo cada aba mostrou uma versão. Anote a versão junto do que testar.
 
 ## Menu lateral (☰)
 
