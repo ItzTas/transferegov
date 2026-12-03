@@ -151,6 +151,16 @@ treinamento 2.39.2 com a proposta em rascunho, enviada, em análise e aprovada. 
 Elaboração" não devolve a lixeira. Antes de trocar, confira se o programa já tem proposta
 (`navegacao/telas.md`, edição do programa disponibilizado). Se tiver, pare e pergunte.
 
+**A rejeição solta o programa.** Com a análise concluída como "Rejeitada", a lixeira volta às
+linhas de emenda e a troca passa a ser possível. Estornar a conclusão trava de novo. O sistema não
+conta propostas nas situações "Rejeitada" e "Inativa" (a regra aparece no texto do ER112). Rejeitar
+é decisão do analista, com parecer: só sugira esse caminho se a proposta de fato não serve, e deixe
+o usuário decidir.
+
+**Valor da emenda com proposta.** O "Editar" da linha aceita aumentar o GND e também reduzir, desde
+que o valor novo não fique abaixo do que as propostas usam daquela emenda. Abaixo disso, o
+"Confirmar" do modal dá ER112. Uma emenda que nenhuma proposta usa aceita qualquer valor.
+
 ## Ao terminar, informe
 
 - Código e nome do programa
