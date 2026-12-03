@@ -94,10 +94,23 @@ treinamento 3.1.0, nos cinco vínculos estaduais da conta de teste):
    - Num vínculo cujo ente não está habilitado em nenhuma parametrização (por exemplo, uma secretaria
      quando a parametrização só cobre o governo do estado), o Tipo de Instrumento vem vazio e travado.
      Esse caso **não foi reproduzido**: a conta de teste só tinha vínculos de governo do estado.
-   - Quem cadastra a parametrização é o perfil administrativo da plataforma, em Administrativo >
-     "Gerenciar Parametrização da Parceria" (`/ep-cadastro-web/administrativo/parametrizacao-esteira`).
-     A conta de repassador do treinamento não vê esse item. Se faltar opção, o caminho é pedir ao
-     gestor da plataforma que habilite o ente; a tela do programa não resolve.
+   - Quem cadastra a parametrização é um **Administrador da plataforma** (papel próprio, listado em
+     Módulo Administrativo > "Gerenciar Administradores"; permissões `PARAMETRIZACAO_ESTEIRA_*`), em
+     Administrativo > "Gerenciar Parametrização da Parceria"
+     (`/ep-cadastro-web/administrativo/parametrizacao-esteira`). Nenhum perfil de órgão de
+     `perfis.md` tem essas permissões, e a conta de repassador do treinamento não vê o item. Se faltar
+     opção, o caminho é pedir ao administrador que habilite o ente; a tela do programa não resolve.
+   - A tela de parametrização (lida no código, **não vista**): consulta com filtros Tipo de
+     Instrumento, Normativo, Repassador/Concedente e Situação, e ações Ativar, Inativar e Remover. Na
+     edição: Tipo de Instrumento, Normativo, Parceria, Categoria, Esfera, "Habilitar para todos os
+     Repassadores/Concedentes?" e a tabela "Repassadores/Concedentes Habilitados", com "Adicionar"
+     (escolhe o ente) e, por linha, "Habilitado Subordinados?" e "Habilitado Vinculados?". Há também
+     subprocessos (ex. Programa) com parâmetros como "Permite Contrapartida?".
+   - O pedido ao administrador tem três formas: adicionar a unidade (ex. a secretaria) na lista de
+     habilitados da parametrização certa; marcar "Habilitado Subordinados?" na linha do governo do
+     estado, o que libera todas as unidades abaixo dele; ou marcar "Habilitar para todos". Diga qual
+     parametrização (ex. "Termo de Fomento / Decreto Estadual nº 40.317-E") e qual unidade (CNPJ e
+     nome do vínculo).
 2. **O servidor proíbe editar.** O programa vem com `permissoesEdicaoCampo`. Num programa
    **Disponibilizado**, `tipoInstrumento` e `parametrizacaoEsteira` vêm com `permitirEditar:false`
    (chave `DISP_SEM_PROPOSTA`), **mesmo sem proposta**, e os dois ficam travados com o valor salvo.
