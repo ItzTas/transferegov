@@ -158,9 +158,22 @@ Esperado obrigatório(a)." e o ER098 (conta "Bancária" exigida pelo normativo).
 ("(IN001) Alteração realizado(a) com sucesso!"); cada "Salvar" grava direto no programa público. Na aba
 Beneficiários e Contas, o radio de emenda fica desabilitado, mas dá para incluir e excluir beneficiário
 parlamentar, mexer nas contas e mudar o período de recebimento. Levar o início do período para o
-futuro tira o programa do recebimento: a lista passa a mostrar a tag "Não Iniciado". Com proposta já
-recebida, a edição não foi testada. Os dados do programa trazem regras de edição por campo com a chave
-`DISP_SEM_PROPOSTA` ("disponibilizado sem proposta"), sinal de que a edição muda quando há proposta.
+futuro tira o programa do recebimento: a lista passa a mostrar a tag "Não Iniciado".
+
+**Com proposta** (em qualquer situação, até rascunho), o lápis continua, mas a aba Beneficiários e
+Contas muda. As linhas de emenda ficam só com "Editar" (valores de GND) e "Visualizar", sem lixeira.
+O "Adicionar" de beneficiário segue ativo, e a linha nova também perde a lixeira depois do "Salvar".
+O "Adicionar" das contas fica desabilitado e o período de recebimento continua editável. Depois de
+uma proposta **aprovada**, a aba Dados também trava: Categoria de Despesa, Público-Alvo, Resultados
+Esperados, Normas e Origem de Recurso deixam de aceitar inclusão, e ali só o "Prazo para Captação"
+segue editável. Os beneficiários continuam como no caso anterior.
+
+Para saber se o programa já tem proposta: `GET /ep/api/atos-prep/programa/detalhamento/editar/<id>`,
+com o vínculo dono (outro vínculo dá ER026), devolve `permissoesEdicaoCampo`, uma regra
+(`chaveRegraEdicao`) por campo. Só `DISP_SEM_PROPOSTA` significa que não há proposta;
+`DISP_COM_PROPOSTA_SEM_APROVACAO` significa que há; `DISP_INSTRUMENTO_CELEBRADO_PROPOSTA_APROVADA`,
+que há uma aprovada. A proposta não tem "Excluir" na tela, e estornar a análise e o envio até "Em
+Elaboração" mantém a regra de programa com proposta.
 
 ## Detalhamento do Programa
 
