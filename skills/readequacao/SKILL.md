@@ -35,6 +35,28 @@ tela com `browser_snapshot` e, se não bater com `telas.md`, pare e mostre ao us
 de Trabalho" é outro tipo de alteração, com a coluna "Exige assinatura?". Não o use no lugar da
 readequação sem perguntar.
 
+**Na parceria "Assinada" (treinamento 3.1.0)**, a sub-aba Readequação não tem botão de inclusão. O
+Ajuste no Plano de Trabalho tem, e o fluxo inteiro foi visto:
+
+1. Recebedor: "Novo Ajuste no Plano de Trabalho" abre "Iniciar Ajuste no Plano de Trabalho"
+   (`/proposta/edicao/<id>/reprogramacao/ajuste-plano-trabalho`). A tela explica: "O Ajuste do Plano
+   de Trabalho consiste em uma alteração operacional que permite ajustar metas, etapas, itens e o
+   cronograma de desembolso." Campos: Responsável (Ente Recebedor/Proponente, leitura), "Ao final dos
+   ajustes será necessário realizar assinatura?" (Sim/Não), Objetivo e Justificativa (5000 cada).
+2. "Salvar" → "(IN001) Início do Ajuste do Plano de Trabalho realizado(a) com sucesso!". A parceria
+   abre em `/proposta/edicao/<id>/reprogramacao` com a faixa "Em Alteração", "Alteração: Em
+   Elaboração" e a tag "Ajuste do Plano de Trabalho". O plano fica editável; "Salvar" e "Enviar para
+   Análise" (sem diálogo) levam a "Alteração: Em Análise (Proposta Aprovada e Plano de Trabalho
+   Enviado para Análise)", com "Estornar Envio".
+3. Repassador: Alterações > Ajuste no Plano de Trabalho lista o ajuste com código `<parceria>-001`,
+   ações Editar, Visualizar e Cancelar. O "Editar" abre **outra aba do navegador**. Lá, aba Análise:
+   "Iniciar Análise" (sem SEI), "Incluir Análise" com Técnica, Jurídica, Financeira e Mérito (sem
+   Habilitação), fase "Plano de Trabalho", resultados Aprovada, Rejeitada e Complementação solicitada.
+4. "Concluir Análise" (AT012) com Técnica e Financeira aprovadas: o ajuste fica "Concluída", com
+   ações Visualizar e Publicar, e o plano da parceria passa a mostrar a mudança. "Publicar" abre
+   "Incluir Publicação" (Documento Publicado, Data, Edição, Seção, Página, Link da Publicação,
+   Anexos).
+
 ## Passo 0: reúna os dados
 
 Peça ao usuário, **numa pergunta só**, o que faltar:
