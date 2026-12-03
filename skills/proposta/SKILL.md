@@ -99,9 +99,13 @@ Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envi
 9. **Estornar Envio** (se precisar corrigir): também sem diálogo do sistema, então peça confirmação antes.
    Volta para "Em Elaboração". Só funciona antes de o repassador iniciar a análise.
 10. **Complementação solicitada pelo repassador**: a situação fica "Em Análise (Proposta Enviada para
-    Complementação)" e o parecer está em aba Análise > "Detalhar Análise". Na 2.39.2 os campos ficaram
-    bloqueados e sem botão de resposta: como responder **não foi descoberto**. Leia o parecer para o
-    usuário e não prometa edição.
+    Complementação)" (com o plano junto, "Proposta e Plano de Trabalho Enviado para Complementação") e
+    o parecer está em aba Análise > "Detalhar Análise". Leia o parecer para o usuário. Os campos chegam
+    bloqueados; para responder, use **"Iniciar Complementação"** no rodapé (sem diálogo, IN001). A
+    situação vira "Em Análise (Proposta e Plano de Trabalho Em Complementação)", os campos abrem e o
+    rodapé fica "Voltar", "Estornar Início", "Salvar" e "Enviar para Análise". Corrija o que o
+    parecer pede, salve e reenvie com a mesma regra de confirmação do passo 8. Situação depois do
+    reenvio: "Em Análise (Proposta e Plano de Trabalho Enviados para Análise)".
 
 ## Ao terminar, informe
 
