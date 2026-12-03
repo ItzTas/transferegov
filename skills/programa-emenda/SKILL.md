@@ -116,8 +116,15 @@ Testado no treinamento 2.39.2 com o programa em rascunho e também disponibiliza
 O parlamentar errado continua cadastrado, porque não existe excluir parlamentar. Quando nenhum programa
 usa mais o código errado, o registro dele pode receber o nome do dono real daquele código (edição do
 Nome); antes disso, renomear muda o nome mostrado no programa. No programa disponibilizado, o "Salvar"
-grava direto no programa público, então confirme a troca com o usuário antes. Programa com proposta já
-recebida: não testado, pare e pergunte.
+grava direto no programa público, então confirme a troca com o usuário antes.
+
+**Com proposta, a troca não dá.** Basta existir uma proposta no programa, mesmo em rascunho, para a
+linha da emenda perder a lixeira; o "Editar" da linha só muda os valores de GND. O "Adicionar"
+continua ativo, então a linha do parlamentar certo entra, mas a do errado não sai. Testado no
+treinamento 2.39.2 com a proposta em rascunho, enviada, em análise e aprovada. A proposta não tem
+"Excluir" (nem para o recebedor, nem para o repassador), e estornar a análise e o envio até "Em
+Elaboração" não devolve a lixeira. Antes de trocar, confira se o programa já tem proposta
+(`navegacao/telas.md`, edição do programa disponibilizado). Se tiver, pare e pergunte.
 
 ## Ao terminar, informe
 
@@ -136,6 +143,7 @@ recebida: não testado, pare e pergunte.
 | Lupa do parlamentar não acha nada | Parlamentar não cadastrado, ou ano/código diferente. Volte ao passo 1. |
 | "Confirmar" do beneficiário desabilitado | Faltou clicar numa das lupas (parlamentar ou CNPJ). |
 | AT002 cita outra emenda | A tabela mudou de ordem depois do "Salvar Rascunho". Clique "Não" e use a lixeira pela linha (seletor com o código da emenda). |
+| Linha da emenda sem lixeira | O programa já tem proposta, em qualquer situação. A troca de parlamentar não é possível pela tela: pare e pergunte. |
 | Programa disponibilizado sem lápis | O vínculo ativo não é a unidade dona do programa. Troque pelo avatar e pesquise de novo. Se continuar sem lápis, pare e pergunte. |
 | Sessão caiu no meio | Novo login (usuário). Abra o programa pelo código em Gerenciar Programa (lápis). Não crie outro. |
 | Programa duplicado | Antes de "Incluir", pesquise em Gerenciar Programa pelo nome ou pela emenda. |
