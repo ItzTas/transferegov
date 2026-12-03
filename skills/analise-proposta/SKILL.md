@@ -69,14 +69,17 @@ Peça, **numa pergunta só**:
      plano veio junto com a proposta (programa sem dispensa), a Fase da Análise é "Proposta e Plano
      de Trabalho" e a conclusão leva direto à situação "Aprovada", com o mesmo rodapé. Com uma
      análise Rejeitada, a conclusão leva à situação "Rejeitada", também só com "Estornar Conclusão
-     da Análise". A rejeição solta o programa: as emendas voltam a ter lixeira (ver
-     `transferegov:programa-emenda`).
+     da Análise". A rejeição devolve a lixeira às linhas de emenda do programa, mas a emenda que a
+     proposta usou continua sem poder sair (ver `transferegov:programa-emenda`).
    - **Estornar Início**: sem diálogo, volta para "... Enviada(s) para Análise". Com análise registrada
      dá ER082: antes é preciso "Excluir Análise" (botão da linha no Histórico de Análises, AT003).
      Peça confirmação ao usuário antes de cada um.
    - **Estornar Conclusão da Análise**: sem diálogo, volta para "Em Análise (... em Análise)" com os
      botões de análise de novo. Vale também para a rejeição, e aí o programa volta a ficar travado
-     como programa com proposta. Peça confirmação antes.
+     como programa com proposta. Se outra proposta passou a usar a mesma emenda, o estorno da
+     rejeição dá ER093. Peça confirmação antes.
+   - **Editar Análise** (botão da linha no Histórico de Análises): abre "Edição da Análise da
+     Parceria" e permite trocar o resultado e o parecer; a data da análise continua a original.
    - **Depois de encaminhar para complementação**, o repassador só tem "Estornar Envio" (sem diálogo):
      ele desfaz o encaminhamento e volta para "Proposta Em Análise", com os botões de análise de novo.
 6. **Verifique** a situação no cabeçalho e o "Histórico de Análises".
@@ -93,6 +96,42 @@ Plano de Trabalho Em Complementação)" e libera os campos, com o rodapé "Volta
 Plano de Trabalho Enviados para Análise)". Aí o repassador recomeça pelo "Iniciar Análise" (sem novo
 número SEI). Testado no treinamento com o plano junto da proposta.
 
+## Resultado "Proposta Aprovada e Complementação do Plano de Trabalho Solicitada"
+
+Só aparece quando o plano vem junto da proposta. Visto no treinamento 3.1.0:
+
+1. Com esse resultado, "Concluir Análise" dá ER090 pedindo análises da fase "Plano de Trabalho"
+   (Técnica e Financeira) com Aprovada ou Rejeitada. O caminho é "Encaminhar para Complementação"
+   (AT003), que leva a "Em Análise (Proposta Aprovada e Plano de Trabalho Enviado para
+   Complementação)".
+2. O recebedor usa "Iniciar Complementação". A aba Proposta continua bloqueada; só o Plano de
+   Trabalho abre ("... Plano de Trabalho Em Complementação"). O "Estornar Início" dele volta para
+   "Enviado para Complementação". O reenvio leva a "Em Análise (Proposta Aprovada e Plano de Trabalho
+   Enviado para Análise)". Nada disso tem diálogo.
+3. O repassador recomeça pelo "Iniciar Análise" (sem SEI), registra Técnica e Financeira e conclui.
+   Com as duas aprovadas, a situação vai direto a "Aprovada".
+
+## Depois da aprovação: instrumento e execução
+
+Visto no treinamento 3.1.0, pelo repassador. Cada passo abaixo pede **confirmação separada** do
+usuário: registram documento oficial, abrem conta em banco ou não têm volta.
+
+- A parceria Aprovada ganha as abas Publicação, Instrumento, Alterações, Dados Orçamentários (Empenhos,
+  Documento Hábil, Pagamento (OB)) e Gestão Financeira (abre o módulo `/gestaofinanceira/`).
+- **Instrumento**: "Assinatura do instrumento será feita pelo sistema?" com "Sim (Assinatura Digital)"
+  (pede Responsável do Ente Repassador, Responsável do Ente Recebedor e testemunhas) ou "Não (Será
+  feito registro de um documento assinado)" (pede Data de Assinatura do Instrumento e o Arquivo com o
+  Instrumento). Trocar a opção mostra o AT015. Os dois pedem "Liminar Judicial" (Sim/Não); o Período
+  de Vigência vem do plano. O "Salvar" mostra o AT030 (pede a abertura da conta ao banco) e depois
+  dois IN001 ("Inclusão" e "Solicitação de Abertura de Conta"). A situação vira **"Assinada"**.
+  No treinamento a conta abriu na hora, com número e situação "Bloqueada".
+- **Autorização Execução** (aba nova depois de assinada): Responsável, Justificativa (5000) e
+  "Autorizar Execução", que mostra o AT025 ("não poderá ser desfeita"). Depois, a aba mostra data,
+  hora e justificativa, mas a situação continuou "Assinada". O que leva a "Em Execução" não foi
+  visto.
+- "Gerar Relatório da Parceria" (cabeçalho) baixa na hora o PDF "Extrato da Parceria - <código sem
+  hífen> - <ddmmaaaa_hhmm>.pdf", sem diálogo.
+
 ## Ao terminar, informe
 
 - Código da parceria e situação final
@@ -108,6 +147,8 @@ número SEI). Testado no treinamento com o plano junto da proposta.
 | ER090 ao concluir | Falta análise de um tipo exigido (a mensagem diz qual). Inclua e conclua de novo. |
 | Sem botões de análise, só "Estornar Envio" | A proposta está encaminhada para complementação. "Estornar Envio" desfaz (pergunte antes). |
 | Situação "Rejeitada", só "Estornar Conclusão da Análise" | A análise foi concluída com rejeição. O estorno (sem diálogo) volta para "em Análise" e trava o programa de novo. Pergunte antes. |
+| ER093 no "Estornar Conclusão da Análise" | Outra proposta (até rascunho) já usa o saldo da mesma emenda. Não há o que corrigir na análise; fale com o usuário. |
+| ER090 pedindo a fase "Plano de Trabalho" | O resultado foi "Proposta Aprovada e Complementação do Plano de Trabalho Solicitada". Encaminhe para complementação em vez de concluir. |
 | ER082 no "Estornar Início" | Há análise registrada depois do início. Exclua a análise (AT003) só se o usuário pedir; depois estorne. |
 | Sem botão "Iniciar Análise" | Aberta pelo olho (leitura) em vez do lápis, ou proposta ainda não enviada. |
 | Diálogo do processo SEI não fecha | O "Salvar" ainda está processando. Espere o IN001; não clique de novo nem troque o número. |
