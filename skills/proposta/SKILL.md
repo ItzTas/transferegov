@@ -21,10 +21,14 @@ Em Elaboração ──Enviar para Análise──> Em Análise ──> Aprovada /
 
 O programa precisa estar "Disponibilizado" com a tag "Recebendo" (skill `transferegov:programa-emenda`).
 
+**A proposta não tem "Excluir"** (nem para o recebedor, nem para o repassador, na 2.39.2). Enquanto
+ela existir, o repassador não consegue tirar linhas de emenda do programa. Por isso, confira o
+programa (emenda, parlamentar, valores) antes do primeiro "Salvar Rascunho".
+
 Os passos 1 a 4, 7, 8 e 9 foram testados no treinamento (2.39.2), inclusive o envio e o estorno. Plano de
-Trabalho e Dados Bancários (passos 5 e 6) vêm só do manual de 2024: confira cada tela com
-`browser_snapshot`. Os programas de emenda com plano de trabalho provavelmente terão essas abas: é a parte
-de maior risco.
+Trabalho e Dados Bancários (passos 5 e 6) foram testados só no mínimo (uma meta, uma etapa, um item,
+um desembolso, uma conta), num programa de emenda que não dispensa o plano; o resto vem do manual de
+2024. Confira cada tela com `browser_snapshot`.
 
 ## Passo 0: reúna os dados
 
@@ -78,9 +82,12 @@ Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envi
      opção pelo papel (`role=option[name=/^33903606/]`), porque a lista se redesenha a cada tecla.
      Códigos: `transferegov:listas`.
    - Cronogramas e Quadro Resumo: confira Valor Total, Planejamento de Gastos e Saldo a Registrar.
+   - Cronogramas também tem "Distribuição dos Recursos de Repasse": escolha a emenda do programa e
+     "Adicionar". Sem ela o envio dá ER206; sem desembolso até o Saldo a Registrar zerar, ER079.
    - Rodapé: "Estornar Início", "Salvar", "Enviar para Análise" (mesma regra de confirmação do passo 8).
-6. **Dados Bancários:** tabela por categoria de conta (ex. "Movimentação"), com coluna OPP e botão
-   "Edição Simples" para informar banco e agência.
+6. **Dados Bancários:** uma linha por emenda e categoria de conta, com coluna OPP e botão "Edição
+   Simples": Banco, UF, Agência, "Salvar" e "Sim" no "Confirmar Município". Banco e agência vêm do
+   usuário. Sem eles o envio dá ER126.
 7. **Conferência.** "Salvar Rascunho" e mostre um resumo (valores, categorias, anexos obrigatórios,
    totais do plano).
 8. **Enviar para Análise.** O sistema **não pede confirmação**: o clique já envia. Por isso, antes de
@@ -114,6 +121,9 @@ Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envi
 | ER001 no envio | Campo obrigatório vazio (ex. "Público-Alvo obrigatório(a).") ou anexo obrigatório faltando. Preencha o item citado. |
 | ER164 no envio | Falta o anexo do tipo citado, na aba citada. Anexe com esse Tipo de Anexo. |
 | ER102 no envio | Meta acima do percentual da meta padrão. Ajuste os valores. |
+| ER079 ou ER206 no envio | Cronograma incompleto: desembolso abaixo do total, ou falta a Distribuição dos Recursos de Repasse. Complete em Plano de Trabalho > Cronogramas. |
+| ER126 no envio | Falta banco e agência numa linha de Dados Bancários ("Edição Simples"). |
+| ER149 ao salvar o banco | Banco do Brasil exige o "Programa Gestão Ágil" no programa. Pergunte ao usuário por outro banco ou fale com o repassador. |
 | Plano de Trabalho sumiu | O programa dispensa o plano: normal, siga sem ele. |
 | ER021 ao abrir a própria proposta | O login entrou noutro vínculo. Troque pelo avatar para o vínculo dono da proposta. |
 | Sessão caiu | Novo login (usuário). Abra `/atos-prep/proposta/edicao/<id>`; não inclua outra. |

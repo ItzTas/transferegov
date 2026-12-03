@@ -166,6 +166,28 @@ Unidade de Medida / Valor, com checkbox; o campo Valor só habilita depois de ma
   Situação / OPP / Ações ("Edição Simples"); "Contas Bancárias Arquivadas".
 - O "Enviar para Análise" do plano **não foi testado**.
 
+### Visto no treinamento 2.39.2 (plano junto com a proposta)
+
+Num programa que não dispensa o plano, a proposta em elaboração já tem as abas Proposta, Plano de
+Trabalho, Dados Bancários e Histórico. O envio só passou depois de resolver, nesta ordem, ER001
+("Plano de Trabalho obrigatório(a)."), ER079, ER206 e ER126 (`navegacao/erros.md`). O mínimo aceito
+foi uma meta, uma etapa e um item somando o valor da emenda (R$ 1.000,00), mais:
+
+- **Cronograma de Desembolso:** uma parcela com Referência `01/2027`, Origem do Recurso "Repasse" (a
+  única opção) e Valor igual ao total. O Saldo a Registrar precisa chegar a 0,00.
+- **Distribuição dos Recursos de Repasse** (também em Cronogramas): combobox Emenda com as emendas do
+  programa (`2026.9903.9902 - <parlamentar>`), combobox GND, Valor e "Adicionar". Ao escolher a
+  emenda, GND e valor vieram preenchidos. A tela avisa que só entram registros com saldo maior que zero.
+- **Dados Bancários:** uma linha por emenda e GND, com a conta do programa. "Edição Simples" abre
+  "Editar Dados Bancários": Banco (001, 004, 104), UF, Município (opcional), Agência (lista da UF) e
+  "Salvar". Antes de gravar, o "Salvar" pergunta "Confirmar Município" ("A agência informada está
+  localizada no município de <município>/<UF>. Deseja continuar?"); depois vem o IN001. O Banco do
+  Brasil deu ER149 porque o programa não tinha o "Programa Gestão Ágil"; a Caixa passou.
+
+Situação depois do envio: "Em Análise (Proposta e Plano de Trabalho Enviados para Análise)". Depois
+do "Estornar Envio", o rodapé ficou "Voltar", "Salvar", "Enviar para Análise". A proposta não tem
+"Excluir": nem na lista do recebedor (Expandir, Editar, Visualizar), nem na edição.
+
 ### Do manual (v1.34), para o que não foi visto
 
 Sub-abas **Metas e Etapas** | **Cronogramas**.
@@ -276,12 +298,11 @@ foi autorizada no programa."
 
 - Como reabrir um rascunho pela consulta: o recebedor só tem "Visualizar". Anote o `<id>` ao salvar e use
   `/atos-prep/proposta/edicao/<id>`. Se o Detalhamento tem botão de editar: **não visto**.
-- Todo o Plano de Trabalho e os Dados Bancários na 2.39.2 (rótulos podem ter mudado).
+- Plano de Trabalho nos modos Meses e Dias.
 - Conteúdo das buscas de Executor, Terceiro Signatário e Interveniente; opções de "Tipo de Indicação".
-- Opções de "Prazo para Captação de Recursos" e "Origem do Recurso"; se o "Saldo a Registrar" precisa estar
-  zerado para enviar.
+- Opções de "Prazo para Captação de Recursos".
 - Campos de data com "Datas Especificas"; função da chave inglesa e da lupa.
 - Exclusão de meta, etapa, item ou anexo: diálogo (AT003?) **não visto**.
-- Se, num programa de emenda parlamentar, o Valor Total da Parceria precisa bater com o valor do
-  beneficiário no programa: **não visto**.
+- Se, num programa de emenda parlamentar, o Valor Total da Parceria pode ficar abaixo do valor do
+  beneficiário no programa: **não visto** (o teste usou o valor cheio).
 - Conteúdo da aba "Contrapartida" do programa.
