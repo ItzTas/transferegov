@@ -61,6 +61,8 @@ Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envi
 3. **Evite duplicata.** ☰ > Gestão da Parceria > Parceria (`/ep-atos-prep-web/atos-prep/proposta/consulta`),
    pesquise pelo programa ou nome. Se já existir em "Em Elaboração", continue nela.
 4. **Incluir Proposta > Dados Básicos.**
+   - Antes de clicar "Incluir Proposta", confira de novo o vínculo à direita do breadcrumb: tem que ser
+     o do recebedor.
    - Escolha primeiro **Ente Repassador/Concedente**, depois **Programa**: o resto do formulário muda
      com o programa.
    - Categoria de Despesa: clique no **rótulo** do checkbox, não na caixa. Se o programa autoriza uma
@@ -70,7 +72,8 @@ Mostre o resumo e espere o "ok". Ele cobre os "Salvar Rascunho", **não** o envi
      "Confirmar".
    - "Salvar Rascunho" → "(IN001) Inclusão realizado(a) com sucesso!". **Anote o código da parceria e o
      `<id>`** da URL `/atos-prep/proposta/edicao/<id>`: a consulta do recebedor só tem "Visualizar".
-   - Sessão de ~20 min: salve a cada bloco.
+   - Sessão de ~20 min: salve a cada bloco e sempre antes de trocar de aba ou de tela
+     (`transferegov:navegacao`).
    - Participantes (sub-aba): só se o passo 0 pediu.
 5. **Plano de Trabalho.** Pode vir em dois momentos: junto com a proposta (manual de 2024) ou **depois
    de a proposta ser aprovada** (visto no treinamento: situação "Proposta Aprovada e Plano de Trabalho
