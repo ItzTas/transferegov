@@ -65,7 +65,7 @@ de ação à direita.
 | Origem de Recurso | select com checkbox | "Repasse", "Terceiros - Nacional", "Terceiros - Internacional". |
 | Valor Global do Programa (Opcional) | número | |
 | Norma | busca + lupa + "+" | Mínimo 3 caracteres. Sem resultado mostra "Não encontrado". A norma associada aparece abaixo, com lixeira. Na sessão de referência foi associada "BENEFICIÁRIO ESPECÍFICO EMENDA PARLAMENTAR"; o clique exato **não foi visto** (provavelmente o "+"). |
-| Unidade Gestora (Opcional) | texto + "+" | |
+| Unidade Gestora (Opcional) | texto + "+" | Código orçamentário da unidade que executa a emenda. Como achar: `programa-emenda/sei.md`, "Código orçamentário". |
 | "O recebimento de propostas será realizado em sistema externo?" | radio | Padrão Não. Com Sim, exige o Link do Sistema Externo. |
 | Objetivo do Programa | textarea (5000) | |
 | Problema(s) a ser(em) resolvido(s) | textarea (5000) | **Obrigatório.** |
@@ -174,7 +174,17 @@ sem mensagem. O mandato só entra na lista de responsáveis que assinam o instru
 - "Regularidade (Opcional)", com "Utilizar o CAUC no processo de habilitação das parcerias?"
 
 Ex. usado: condicionante "Atendimento à lista de documentos necessários do Decreto nº 40.317/2026", sem
-cláusula suspensiva.
+cláusula suspensiva. Em 2026 (programa 2026-00079) o usuário pediu os 19 itens do checklist, um por
+linha, todos em Condicionantes; a Cláusula Suspensiva variou entre programas (`programa-emenda/sei.md`).
+
+- **Descrição: no máximo 300 caracteres**, embora a textarea diga 5000. Acima disso, o "+" abre o
+  AT007 ("O tamanho máximo do(a) Descrição é 300 caracteres. O conteúdo excedente será descartado.
+  Deseja continuar?"); "Sim" corta o texto. Resuma antes de incluir.
+- Cada linha incluída vira uma textarea editável na tabela, com "Excluir" (pede confirmação, AT003).
+- Em Condicionantes, a caixa de Cláusula Suspensiva de cada linha às vezes não marca no primeiro
+  clique. Confira linha a linha antes de salvar. A caixa do cabeçalho aparece marcada mesmo sem linhas
+  marcadas: não confie nela.
+- Nada grava até o "Salvar Rascunho" (IN001). Recarregue a página e confira a aba depois.
 
 **Configuração de Anexos**:
 - "Permitir inclusão de anexos do tipo 'Outros'?" (Sim)
