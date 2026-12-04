@@ -30,19 +30,20 @@ Peça ao usuário, **numa pergunta só**, o que faltar:
 | Número da emenda | 118 |
 | CNPJ do beneficiário | CNPJ da OSC, no formato 00.000.000/0000-00 |
 | Valores: GND3 (custeio) e/ou GND4 (investimento) | GND3 R$ 190.000,00, sem GND4 |
-| Programa novo ou existente | Na referência foi **um programa novo por emenda**. |
+| Programa novo ou existente | Na referência foi **um programa novo por emenda**. Emenda dividida entre OSCs, ou várias emendas num projeto só: ver "Um programa por projeto" em `sei.md`. |
 | Nome do programa | "2425 FOMENTO À DIFUSÃO CULTURAL - Emenda 118" |
 | Tipo de Instrumento e Parceria/Normativo | Termo de Fomento / Decreto Estadual nº 40.317-E/2026 |
-| Categoria de Despesa (tem que casar com os GND) | Custeio > Serviços. Serviços × Materiais depende do objeto da emenda: pergunte. |
+| Categoria de Despesa (tem que casar com os GND) | Custeio > **Serviços + Materiais**. Orientação recebida pelo usuário em 2026: quando o objeto é serviço, marcar Materiais junto não está errado. A proposta só oferece as categorias que o programa marcou (`proposta/telas.md`), então marcar as duas deixa a OSC lançar também o material usado no serviço. Investimento só se houver GND4 (ER148). |
 | Origem de Recurso e Valor Global | "Repasse"; Valor Global = valor da emenda (190.000,00) |
-| Objetivo, Problema(s), Público-Alvo, Resultados Esperados | Pergunte de qual processo SEI tirar. Pode não ser o mesmo dos documentos da OSC. |
+| Objetivo, Problema(s), Público-Alvo, Resultados Esperados | Pergunte de qual processo SEI tirar. Pode não ser o mesmo dos documentos da OSC. Qual documento dá cada campo: `sei.md`. |
 | Conta: nome da categoria, tipo, código BB Ágil, nome personalizado | "CONTA ESPECÍFICA - EMENDA 118", Bancária, código BB Ágil informado pelo usuário |
 | Período de recebimento de propostas | 01/12/2026 a 24/12/2026. Pode começar no dia do cadastro. |
 | Requisitos e tipos de anexo obrigatórios | checklist do Decreto 40.317/2026 |
 | Plano de Trabalho | Mantenha os padrões da aba, a menos que o usuário peça outra coisa. |
 
 Não invente texto de Objetivo/Problema. Leia o processo SEI indicado pelo usuário com o MCP do SEI e
-mostre o rascunho antes de usar.
+mostre o rascunho antes de usar. O mapa campo × documento (espelho da emenda, ofício de remanejamento,
+DDO, cartão CNPJ, checklist) e as armadilhas de leitura estão em `sei.md`.
 
 ### Conferir os parlamentares na fonte oficial (RR)
 
