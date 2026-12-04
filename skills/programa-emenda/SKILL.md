@@ -45,6 +45,19 @@ Não invente texto de Objetivo/Problema. Leia o processo SEI indicado pelo usuá
 mostre o rascunho antes de usar. O mapa campo × documento (espelho da emenda, ofício de remanejamento,
 DDO, cartão CNPJ, checklist) e as armadilhas de leitura estão em `sei.md`.
 
+**Dado que não está claro: pergunte ao usuário, não escolha por ele.** Vale para qualquer campo, no
+passo 0 e no meio do preenchimento, quando a tela pede algo que o resumo não cobriu. Conta como "não
+claro":
+
+- o documento não traz o dado, ou traz de um jeito que dá para ler de duas formas;
+- duas fontes divergem (ex. o espelho diz R$ 190.000,00 e o ofício diz R$ 180.000,00);
+- o dado só sairia de dedução (ex. adivinhar a categoria de despesa pelo nome da ação);
+- o usuário deu o dado, mas ele não bate com o que a tela ou o documento mostra.
+
+Junte as dúvidas numa pergunta só quando der, e diga de onde veio cada candidato. Não preencha com o
+valor "mais provável" nem deixe o padrão da tela no lugar sem avisar. Os únicos padrões que dispensam
+pergunta são os combinados na tabela acima (ex. as opções da aba Plano de Trabalho).
+
 ### Conferir os parlamentares na fonte oficial (RR)
 
 Parlamentar estadual não se exclui (`navegacao/telas.md`), então confira a lista do usuário antes de
@@ -75,10 +88,11 @@ Programa. Se estiver "Disponibilizado" e tiver lápis, a edição só tem "Salva
 público: confirme cada mudança com o usuário. Sem lápis, confira se o vínculo ativo é o da unidade dona
 do programa (`navegacao/telas.md`); se for e mesmo assim faltar o lápis, pare e pergunte como seguir.
 
-Mostre o resumo completo e espere o "ok". Esse "ok" aprova o conteúdo das inclusões e dos "Salvar
+Mostre o resumo completo, marque o que você deduziu ou ainda está em dúvida, e peça ao usuário que
+revise campo por campo. Espere o "ok". Esse "ok" aprova o conteúdo das inclusões e dos "Salvar
 Rascunho" abaixo; o jeito de confirmar cada gravação segue o modo de confirmação de
 `transferegov:navegacao` (parlamentar estadual é sempre item por item). O "ok" **não** cobre o
-Disponibilizar.
+Disponibilizar: esse botão quem clica é sempre o usuário (passo 8).
 
 ## Passos
 
@@ -112,11 +126,18 @@ Disponibilizar.
    - Aba Dados com Público-Alvo, Resultado Esperado e Norma? Conta do tipo "Bancária" em Beneficiários e
      Contas? Sem isso o Disponibilizar falha depois do AT008 (ER013, ER001, ER098).
 
-   Mostre ao usuário um resumo do programa (ou um `browser_take_screenshot` de cada aba).
-8. **Disponibilizar.** Só com confirmação **explícita e separada** do usuário para este programa.
-   - Clique "Disponibilizar" e, no AT008, "Sim".
-   - Sucesso: "(IN001) Disponibilização realizado(a) com sucesso!".
-9. **Verifique.** Em Gerenciar Programa, pesquise o código e confira a Situação "Disponibilizado".
+   Mostre ao usuário um resumo do programa (ou um `browser_take_screenshot` de cada aba) e peça que
+   revise antes do passo 8.
+8. **Disponibilizar: quem clica é o usuário, nunca você.** Nem com "ok", "pode disponibilizar" ou
+   "clica aí": o Disponibilizar publica o programa e não tem volta (AT008). Não clique o botão nem o
+   "Sim" do AT008, e não faça isso por `browser_evaluate` ou JS.
+   - Deixe o programa salvo e aberto na edição, avise que está pronto e peça ao usuário que clique
+     "Disponibilizar" e, no AT008, "Sim".
+   - Se ele pedir que você clique, explique que essa ação é só dele e mantenha o pedido.
+   - Espere ele dizer que clicou. O sucesso é "(IN001) Disponibilização realizado(a) com sucesso!".
+   - Se der erro (ER148, ER001, ER013, ER098), corrija o dado com o usuário, salve o rascunho e peça
+     de novo que ele clique.
+9. **Verifique** depois que o usuário disponibilizou. Em Gerenciar Programa, pesquise o código e confira a Situação "Disponibilizado".
    - Se o período começa hoje, a tag tem que ser "Recebendo".
    - Se começa no futuro, o esperado é a tag de recebimento não iniciado. Esse caso não foi visto:
      confira e relate o que aparecer.
@@ -176,20 +197,32 @@ que o valor novo não fique abaixo do que as propostas usam daquela emenda. Abai
 dois GND dá ER209. Com só propostas rejeitadas na emenda, o valor desce até R$ 0,01, mas aí o estorno
 da rejeição dá ER093.
 
-## Ao terminar, informe
+## Ao terminar: revise e mostre o que entrou e o que não entrou
 
-- Código e nome do programa
-- Situação final
-- Beneficiário e valores
-- Período de propostas
-- O que ficou pendente (ex. AT018 de mandato da OSC, anexos que faltaram)
+O cadastro só acaba depois desta revisão, mesmo com o IN001 do Disponibilizar na tela. Faça também
+quando parar antes do Disponibilizar (sessão caiu, usuário pediu para parar, erro sem saída).
+
+1. **Releia o que foi gravado.** Recarregue o programa (Gerenciar Programa > lápis ou olho) e leia de
+   novo cada aba: Dados, Beneficiários e Contas, Requisitos, Configuração de Anexos, Anexos. Leia da
+   tela, não da memória do que você digitou: um campo que não salvou só aparece vazio depois do
+   recarregamento.
+2. **Compare com o resumo aprovado no passo 0**, campo por campo.
+3. **Mostre o resultado ao usuário**, começando pelo código e nome do programa, situação final (e a tag
+   de recebimento) e período de propostas, e depois em três grupos:
+   - **Entrou:** campo e valor gravado.
+   - **Não entrou ou ficou diferente:** campo, valor esperado, o que a tela mostra e o motivo, se
+     souber (ex. AT018 de mandato da OSC, anexo que faltou, campo que não salvou).
+   - **Pendente com o usuário:** dúvidas sem resposta e decisões adiadas.
+4. **Peça ao usuário que revise** o programa na tela (ou nos `browser_take_screenshot` de cada aba) e
+   diga se está certo. Não corrija uma divergência sem perguntar: no programa disponibilizado o
+   "Salvar" grava direto no programa público.
 
 ## Erros comuns
 
 | Sintoma | Causa e correção |
 |---|---|
 | ER039 ao pesquisar o CNPJ | OSC fora da Esteira. Cadastre em Terceiro Setor (`transferegov:cadastros`) e pesquise de novo no mesmo modal. |
-| ER148 ao disponibilizar | GND4 informado sem categoria de Investimento. Edite o beneficiário e deixe GND4 vazio, ou marque a categoria de Investimento. |
+| ER148 quando o usuário disponibiliza | GND4 informado sem categoria de Investimento. Edite o beneficiário e deixe GND4 vazio, ou marque a categoria de Investimento; depois peça ao usuário que clique Disponibilizar de novo. |
 | Lupa do parlamentar não acha nada | Parlamentar não cadastrado, ou ano/código diferente. Volte ao passo 1. |
 | "Confirmar" do beneficiário desabilitado | Faltou clicar numa das lupas (parlamentar ou CNPJ). |
 | AT002 cita outra emenda | A tabela mudou de ordem depois do "Salvar Rascunho". Clique "Não" e use a lixeira pela linha (seletor com o código da emenda). |
