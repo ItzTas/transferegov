@@ -165,7 +165,8 @@ sem mensagem. O mandato só entra na lista de responsáveis que assinam o instru
 **Plano de Trabalho** (nada foi alterado na sessão de referência):
 - "Dispensar envio do plano de trabalho para a seleção das parcerias?" (Não)
 - "Existem Metas Padrão a serem cadastradas na parceria?" (Não)
-- "Exigir Datas Específicas no Plano de Trabalho?" (Sim)
+- "Exigir Datas Específicas no Plano de Trabalho?" (Sim). A outra opção é "Não - Programa Permite
+  Sazonalidade", que o usuário marca nos programas de emenda (`programa-emenda/SKILL.md`).
 - "Permite cadastro de metas pelo proponente?" (Sim, desabilitado)
 
 **Requisitos**: três blocos, cada um com Descrição + "+":

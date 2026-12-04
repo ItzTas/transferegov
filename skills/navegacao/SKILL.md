@@ -14,7 +14,8 @@ URLs e códigos de erro do SICONV não valem aqui.
 Estados também usam a Esteira para as **próprias** emendas parlamentares estaduais. Roraima usa:
 a SECULT está cadastrada como Ente Estadual, e o normativo do instrumento é o "Termo de Fomento / Decreto
 Estadual nº 40.317-E, de 24 de março de 2026". Não questione se o estado "aderiu". Isso já está
-resolvido.
+resolvido. Esse decreto vale só para Termo de Fomento com OSC: convênio com município tem outro
+instrumento e outro normativo.
 
 Os módulos são apps separados no mesmo domínio:
 
@@ -54,7 +55,9 @@ Em Execução, Em Prestação de Contas, Inativa.
 4. **Vínculo:** à direita do breadcrumb aparece a unidade ativa. **Confira a cada login**: o mesmo usuário
    pode entrar num vínculo diferente do da última vez. Se não for a unidade da tarefa, troque pelo
    avatar → "Selecione outro vínculo para operar:". Vínculo errado dá **ER021** ao abrir uma parceria de
-   outra unidade.
+   outra unidade. Confira de novo **logo antes de criar** um programa, uma proposta ou outro cadastro
+   (antes do "Incluir"). Depois de um novo login ou de uma troca, o vínculo pode ser outro. Se não for a
+   unidade da tarefa, troque pelo avatar. Se ela não estiver na lista de vínculos, pare e pergunte.
 5. **Sessão expira.** Ao lado da unidade há um relógio em contagem regressiva (~20 min). Se a página
    voltar a mostrar "Entrar com gov.br", peça novo login e retome do último passo salvo. Não refaça o
    que já salvou: confira antes na tela de consulta.
@@ -130,6 +133,12 @@ chega tarde demais.
 ## Trabalhando com o Playwright aqui
 
 - Use `browser_snapshot` antes de cada clique. Os rótulos de `telas.md` são os nomes acessíveis.
+- **Salve o rascunho antes de sair da tela.** Em qualquer cadastro (programa, proposta, plano de
+  trabalho, OSC, relatório), antes de trocar de aba, clicar "Voltar", abrir outro item do menu ☰ ou
+  navegar por URL, clique "Salvar Rascunho" (ou "Salvar", se a tela só tiver esse botão) e espere o
+  IN001. Não conte com o sistema para avisar que há dados não salvos. Essa gravação segue o modo de
+  confirmação: se o usuário ainda não deu o "ok", peça antes de sair. Nunca saia da tela com dados
+  preenchidos e não salvos.
 - **Carregamento:** muitas telas mostram "Carregando" depois de abrir. Use
   `browser_wait_for` com `textGone: "Carregando"` antes de ler a tela.
 - **Checkbox:** o rótulo cobre a caixa (padrão visual gov.br). Clique no rótulo (`label[for=...]`) ou
@@ -152,6 +161,8 @@ chega tarde demais.
 - Inventar menus do SICONV ("Programas > Consultar Programas", "Beneficiários Específicos"). Use `telas.md`.
 - Procurar o beneficiário antes de a OSC existir em Cadastro > Terceiro Setor (dá ER039). Veja
   `transferegov:cadastros`.
+- Trocar de aba ou de tela com dados preenchidos e não salvos. Salve o rascunho antes (seção do
+  Playwright acima).
 - Tratar "Salvar Rascunho" como fim do trabalho. Programa só recebe propostas depois de Disponibilizar;
   proposta só tramita depois de "Enviar para Análise".
 - Seguir um manual oficial antigo ao pé da letra. Os manuais publicados são de versões de 2024-2025; a
