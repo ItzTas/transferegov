@@ -22,6 +22,14 @@ OSC em Terceiro Setor ─┘
 
 ## Passo 0: reúna os dados antes de abrir o navegador
 
+**Os padrões mudam e variam por usuário e órgão.** Os exemplos abaixo são de uma época e de um
+órgão, não são regra. Antes de montar o resumo, leia o registro pessoal do usuário
+(`~/.local/share/transferegov-skills/padroes/<UF>/`: `geral.md` e o arquivo do órgão, se existirem)
+e os programas mais recentes do mesmo
+órgão em Gerenciar Programa (todas as abas, sem gravar). Diferença entre a tela e o registro: mostre e
+pergunte qual vale. Durante o cadastro, anote no registro pessoal cada correção do usuário. Método,
+formato e o que sobe para a skill: `padroes.md`.
+
 Peça ao usuário, **numa pergunta só**, o que faltar:
 
 | Dado | Exemplo (sessão de referência) |
@@ -32,14 +40,15 @@ Peça ao usuário, **numa pergunta só**, o que faltar:
 | Valores: GND3 (custeio) e/ou GND4 (investimento) | GND3 R$ 190.000,00, sem GND4 |
 | Programa novo ou existente | Na referência foi **um programa novo por emenda**. Emenda dividida entre OSCs, ou várias emendas num projeto só: ver "Um programa por projeto" em `sei.md`. |
 | Nome do programa | "2425 FOMENTO À DIFUSÃO CULTURAL - Emenda 118" |
-| Tipo de Instrumento e Parceria/Normativo | Termo de Fomento / Decreto Estadual nº 40.317-E/2026 |
+| Tipo de Instrumento e Parceria/Normativo | Termo de Fomento / Decreto Estadual nº 40.317-E/2026, **só quando o beneficiário é OSC** (o decreto rege parcerias com o terceiro setor). Confirme o instrumento na minuta do termo ou no plano de trabalho do processo. Beneficiário que é município ou outro órgão (ex. convênio com prefeitura) não usa esse decreto, nem o checklist de fomento nos Requisitos e Anexos: pergunte ao usuário qual instrumento, normativo e checklist valem. |
 | Categoria de Despesa (tem que casar com os GND) | Custeio > **Serviços + Materiais**. Orientação recebida pelo usuário em 2026: quando o objeto é serviço, marcar Materiais junto não está errado. A proposta só oferece as categorias que o programa marcou (`proposta/telas.md`), então marcar as duas deixa a OSC lançar também o material usado no serviço. Investimento só se houver GND4 (ER148). |
 | Origem de Recurso e Valor Global | "Repasse"; Valor Global = valor da emenda (190.000,00) |
 | Objetivo, Problema(s), Público-Alvo, Resultados Esperados | Pergunte de qual processo SEI tirar. Pode não ser o mesmo dos documentos da OSC. Qual documento dá cada campo: `sei.md`. |
-| Conta: nome da categoria, tipo, código BB Ágil, nome personalizado | "CONTA ESPECÍFICA - EMENDA 118", Bancária, código BB Ágil informado pelo usuário |
+| Conta: nome da categoria, tipo, descrição, código BB Ágil, nome personalizado | Ex.: "CONTA ESPECIFICA - EMENDA 1", Bancária, "CONTA CORRENTE EMENDA 1 - SESAU", código BB Ágil, "EMENDA 1 - SESAU". O padrão do órgão vem do registro pessoal ou de um programa já salvo do mesmo órgão. **Código BB Ágil: pergunte se o usuário tem uma tabela de mapeamento** (em 2026, uma planilha que liga cada ação do PEAOE ao código do programa BB Ágil, ex. ação 2179 → 493). Não deduza o código. Com código BB Ágil preenchido, o Nome Personalizado é obrigatório (ER148). |
 | Período de recebimento de propostas | 01/12/2026 a 24/12/2026. Pode começar no dia do cadastro. |
-| Requisitos e tipos de anexo obrigatórios | checklist do Decreto 40.317/2026 |
-| Plano de Trabalho | Mantenha os padrões da aba, a menos que o usuário peça outra coisa. |
+| Requisitos | checklist do Decreto 40.317/2026 (`sei.md`, "Requisitos a partir do checklist") |
+| Configuração de Anexos (tipos que a **OSC** anexa na proposta, não os PDFs do programa) | Ex.: "Outros" = Sim; "Check List do Decreto nº 40.317/2026" → Dados; "Cotações Específicas" → Plano de Trabalho; "Projeto Específico" → Plano de Trabalho; os três obrigatórios. Os tipos variam por órgão: veja o registro pessoal e um programa já salvo. Os PDFs tirados do SEI (QDD, checklist, decreto) vão em **Anexos** do programa, não aqui. |
+| Plano de Trabalho | Padrões da aba, salvo o que o registro pessoal ou o usuário disser. Confira "Exigir Datas Específicas no Plano de Trabalho?": o padrão da tela é Sim, e há usuários que marcam "Não - Programa Permite Sazonalidade". |
 
 Não invente texto de Objetivo/Problema. Leia o processo SEI indicado pelo usuário com o MCP do SEI e
 mostre o rascunho antes de usar. O mapa campo × documento (espelho da emenda, ofício de remanejamento,
@@ -56,7 +65,7 @@ claro":
 
 Junte as dúvidas numa pergunta só quando der, e diga de onde veio cada candidato. Não preencha com o
 valor "mais provável" nem deixe o padrão da tela no lugar sem avisar. Os únicos padrões que dispensam
-pergunta são os combinados na tabela acima (ex. as opções da aba Plano de Trabalho).
+pergunta são os que o usuário confirmou no resumo do passo 0 ou que estão no registro pessoal dele.
 
 ### Conferir os parlamentares na fonte oficial (RR)
 
@@ -96,12 +105,17 @@ Disponibilizar: esse botão quem clica é sempre o usuário (passo 8).
 
 ## Passos
 
+Antes de trocar de aba ou sair da tela do programa, clique "Salvar Rascunho" (ou "Salvar", no programa
+disponibilizado) e espere o IN001 (`transferegov:navegacao`).
+
 1. **Parlamentar.** ☰ > Gestão da Parceria > Parlamentar Estadual (ou a URL
    `/ep-atos-prep-web/atos-prep/parlamentar-estadual/consulta`) e pesquise pelo código e ano.
    - Se der AT001: clique "Incluir" e preencha Ano, Código, Tipo, Nome → "Salvar" → IN001.
 2. **OSC.** Em Cadastro > Demais Instituições > Terceiro Setor, pesquise pelo CNPJ. Se não existir, use
    `transferegov:cadastros` **antes** de seguir. Isso evita o ER039 no passo 4.
 3. **Programa, aba Dados.** Menu ☰ > Programa > "Incluir".
+   - Antes de clicar "Incluir", confira o vínculo à direita do breadcrumb: tem que ser a unidade
+     repassadora dona do programa (ex. a SECULT).
    - Preencha os campos (ver `telas.md`). "Problema(s) a ser(em) resolvido(s)" é obrigatório.
    - "Salvar Rascunho" → IN001. **Anote o Código do Programa** (ex. `2026-00078`) e o id da URL
      (`/programa/edicao/<id>`).
@@ -119,6 +133,17 @@ Disponibilizar: esse botão quem clica é sempre o usuário (passo 8).
 5. **Requisitos** e **Configuração de Anexos**: cadastre o que foi combinado no passo 0 e salve.
 6. **Anexos** do programa (ex. o checklist em PDF): use `transferegov:anexos-sei` se o arquivo estiver
    no SEI. Lembre que o anexo só grava com "Salvar Rascunho".
+   - **Baixe cada anexo do processo SEI deste programa**, mesmo que já exista um arquivo igual no
+     computador ou em outro processo (ex. o decreto, que se repete em todos). Pedido do usuário: o
+     anexo tem que ser o documento deste processo, com o número SEI dele.
+   - Dois anexos com o mesmo nome de arquivo dão **ER377**. Para trocar um anexo ainda não salvo,
+     exclua a linha antes de incluir de novo.
+   - Na tabela de Anexos, a **Descrição é um campo editável** dentro da linha. O texto da tela
+     (`innerText`) não mostra o valor: leia com `inputValue()` do `input` da linha antes de concluir
+     que a descrição ficou vazia. Se estiver errada, corrija no próprio campo, sem excluir.
+   - A lixeira abre o modal **AT003** ("Confirmar Exclusão", Cancelar/Confirmar). Script que clica a
+     lixeira sem tratar o modal trava; e um script parado com TaskStop pode ainda confirmar mais uma
+     exclusão. Confira a lista depois.
 7. **Conferência antes de disponibilizar.**
    - Categoria de Despesa casa com os GND? GND4 preenchido sem categoria de Investimento dá **ER148**.
    - O total dos beneficiários bate com o valor da emenda?
@@ -216,6 +241,10 @@ quando parar antes do Disponibilizar (sessão caiu, usuário pediu para parar, e
 4. **Peça ao usuário que revise** o programa na tela (ou nos `browser_take_screenshot` de cada aba) e
    diga se está certo. Não corrija uma divergência sem perguntar: no programa disponibilizado o
    "Salvar" grava direto no programa público.
+5. **Atualize o registro pessoal** (`~/.local/share/transferegov-skills/padroes/<UF>/<órgão>.md`,
+   ou `geral.md` se vale para o estado todo) com o que o usuário corrigiu ou confirmou neste
+   programa. Só leve para a skill o que vale para qualquer
+   usuário (critério em `padroes.md`).
 
 ## Erros comuns
 

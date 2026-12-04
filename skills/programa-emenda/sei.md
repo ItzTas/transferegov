@@ -63,9 +63,10 @@ Onde achar, do mais direto ao menos direto:
 
 Fonte da tabela: MTO 2025, Anexos III e IV. A 20601/0001 foi confirmada num PED de novembro de 2026.
 
-Não está registrado se o campo Unidade Gestora do Transferegov espera `20601`, `20601.0001` ou outra
-forma, nem o que foi posto nos programas 2026-00078 a 00080. Confirme com o usuário qual código usar
-(o da unidade executora ou o da secretaria).
+No programa 2026-00084 (emenda 1, SESAU) o usuário pôs **`20101`** (UO da secretaria) no campo
+Unidade Gestora, e o campo aceitou só os 5 dígitos. Não está registrado o que foi posto nos programas
+2026-00078 a 00080. Confirme com o usuário qual código usar (o da unidade executora ou o da
+secretaria).
 
 ## Armadilhas
 
