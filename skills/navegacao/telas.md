@@ -220,21 +220,69 @@ futuro tira o programa do recebimento: a lista passa a mostrar a tag "Não Inici
 Contas muda. As linhas de emenda ficam só com "Editar" (valores de GND) e "Visualizar", sem lixeira,
 todas elas, inclusive as que a proposta não usa.
 O "Adicionar" de beneficiário segue ativo, e a linha nova também perde a lixeira depois do "Salvar".
-O "Adicionar" das contas fica desabilitado e o período de recebimento continua editável. Depois de
-uma proposta **aprovada**, a aba Dados também trava: Categoria de Despesa, Público-Alvo, Resultados
-Esperados, Normas e Origem de Recurso deixam de aceitar inclusão, e ali só o "Prazo para Captação"
-segue editável. Os beneficiários continuam como no caso anterior.
+O "Adicionar" das contas fica desabilitado e o período de recebimento continua editável. Enquanto
+uma proposta está **Aprovada**, a aba Dados trava mais: Categoria de Despesa, Público-Alvo,
+Resultados Esperados, Normas, Unidade Gestora e Origem de Recurso deixam de aceitar inclusão. Os
+beneficiários continuam como no caso anterior. Campo a campo: tabela abaixo.
 
 Para saber se o programa já tem proposta: `GET /ep/api/atos-prep/programa/detalhamento/editar/<id>`,
 com o vínculo dono (outro vínculo dá ER026), devolve `permissoesEdicaoCampo`, uma regra
 (`chaveRegraEdicao`) por campo. Só `DISP_SEM_PROPOSTA` significa que não há proposta;
 `DISP_COM_PROPOSTA_SEM_APROVACAO` significa que há; `DISP_INSTRUMENTO_CELEBRADO_PROPOSTA_APROVADA`,
-que há uma aprovada. A proposta não tem "Excluir" na tela, e estornar a análise e o envio até "Em
-Elaboração" mantém a regra de programa com proposta. Já uma proposta **Rejeitada** não conta: com só
+que há uma na situação Aprovada. A proposta não tem "Excluir" na tela, e estornar a análise e o
+envio até "Em Elaboração" mantém a regra de programa com proposta. Já uma proposta **Rejeitada** não conta: com só
 propostas rejeitadas, a API volta a dar `DISP_SEM_PROPOSTA` e as linhas de emenda voltam a ter
 lixeira. Estornar a conclusão da rejeição trava de novo. **A lixeira mente para a emenda usada:**
 excluir a linha de uma emenda que uma proposta rejeitada usou faz o "Salvar" receber HTTP 500, sem
 mensagem na tela, e nada grava (treinamento 3.1.0). Emenda nunca usada sai com IN001.
+
+**O que se edita, campo a campo** (treinamento 3.1.0, 04/12/2026). Fonte: `permissoesEdicaoCampo` de
+21 programas de AC, RN e RR, mais o código da tela e a tela do 2026-00193 conferida. Cada regra traz
+`permitirEditar` (mudar ou tirar o que já foi salvo) e `permitirAdicionar` (incluir item novo, marcar
+caixa nova, passar um Sim/Não de Não para Sim). Campo sem regra fica livre. As regras se somam por
+situação:
+
+| Programa | Regras que valem |
+|---|---|
+| Em Elaboração | nenhuma, tudo livre |
+| Disponibilizado sem proposta, ou só com propostas Rejeitadas | `DISP_SEM_PROPOSTA` (4) |
+| Disponibilizado com proposta Em Elaboração (rascunho), Em Análise, Assinada ou Em Execução | as 4 + `DISP_COM_PROPOSTA_SEM_APROVACAO` (45) |
+| Disponibilizado com proposta **Aprovada** | as 49 + `DISP_INSTRUMENTO_CELEBRADO_PROPOSTA_APROVADA` (11) |
+
+**A trava de "Aprovada" sai quando a proposta é assinada.** O 2026-00248 tinha 60 regras com a
+proposta Aprovada (03/12) e 49 depois de Assinada (04/12). O mesmo padrão aparece em RN (2026-00191 e
+2026-00193 Aprovadas: 60; 2026-00196 e 2026-00204 Assinadas: 49) e em RR (2026-00031 e 2026-00061
+Aprovadas: 60; 2026-00066, Assinada e Em Execução: 49). Proposta Em Captação não foi vista.
+
+**Rascunho já conta como proposta.** O repassador não vê a proposta Em Elaboração na lista de
+Parcerias, mas o programa já recebe as 45 regras (ex. AC 2026-00212, sem parceria visível).
+
+Legenda: **livre**; **altera** (pode mudar o valor); **só incluir** (acrescenta, mas o que já foi
+salvo não muda nem sai); **travado**.
+
+| Aba | Campo | Sem proposta | Com proposta | Com proposta Aprovada |
+|---|---|---|---|---|
+| Dados | Nome Fantasia, Valor Global, Objetivo, Problema, textos de Público-Alvo e Resultado Esperado, Número do Programa Externo | livre | livre | livre |
+| Dados | Ano, Tipo de Instrumento, Parceria/Normativo | travado | travado | travado |
+| Dados | Categoria de Despesa, Origem de Recurso, Normas, Unidade Gestora, Público-Alvo (lista), Resultados Esperados (lista) | livre | só incluir | travado |
+| Dados | Anexos | livre | só incluir | só incluir |
+| Dados | "Existe público-alvo padrão?", "Exigir que a proposta vincule estes resultados esperados aos indicadores", Indicadores, Informações sobre Abertura de Contas, "O recebimento de propostas será realizado em sistema externo?" | livre | travado | travado |
+| Dados | Prazo para Captação (em dias) | livre | livre | livre |
+| Beneficiários e Contas | Período para Recebimento de Propostas (espontâneo, específico, emenda) | livre | altera | altera |
+| Beneficiários e Contas | Beneficiários Parlamentares, Beneficiários Específicos, Qualificação dos Beneficiários, "Programa Destinado a Beneficiários de Emenda Parlamentar?", Programa Atende a, Estados Habilitados, Áreas de Atuação, CNAE | livre | só incluir | só incluir |
+| Plano de Trabalho | Exigir Datas Específicas | livre | altera | altera |
+| Plano de Trabalho | Metas Padrão | livre | só incluir | só incluir |
+| Plano de Trabalho | Dispensar envio do plano, Possui visão de produto, Exige Plano de Distribuição, Categorias de Distribuição, Percentual de meia entrada | livre | travado | travado |
+| Requisitos | Requisitos, Utilizar o CAUC | livre | só incluir | só incluir |
+| Configuração de Anexos | Tipos de anexo (lista) | livre | só incluir | só incluir |
+| Configuração de Anexos | Obrigatório | livre | travado | travado |
+| Configuração de Anexos | Permitir anexos do tipo Outros | livre | altera | altera |
+| Contrapartida | Regras, Bens e Serviços, de Terceiros | livre | travado | travado |
+| Social | Permite definir critérios, "É necessário que as propostas atendam...", Personalize as Análises Sociais | livre | altera | travado |
+
+Nas linhas de beneficiário "só incluir" quer dizer: sem lixeira nas linhas salvas, mas o "Editar" de
+GND continua (ver abaixo). "Informações sobre Abertura de Contas" travado é o "Adicionar" das contas
+desabilitado.
 
 No "Editar" de uma linha de emenda, com proposta, o modal "Editar Beneficiário Parlamentar" mostra
 Código do Parlamentar, Nome, UF, Código da Emenda, Beneficiário e Tipo como texto, e só GND3 e GND4
