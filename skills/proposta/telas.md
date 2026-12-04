@@ -265,7 +265,7 @@ foi autorizada no programa."
 - **"Enviar para Análise" não pede confirmação.** Um clique e a proposta é enviada: "(IN001) Alteração
   realizado(a) com sucesso!", Situação "**Em Análise (Proposta Enviada para Análise)**" (no manual, com plano:
   "Proposta e Plano de Trabalho Enviados para Análise"). Rodapé: "Voltar", **"Estornar Envio"**, "Salvar"
-  (desabilitado). A confirmação tem que ser feita pelo Claude com o usuário **antes** do clique.
+  (desabilitado). A confirmação tem que ser feita pelo agente com o usuário **antes** do clique.
 - **"Estornar Envio" também não pede confirmação.** Um clique: "(IN001) Alteração realizado(a) com
   sucesso!" e Situação volta a "Em Elaboração", com "Salvar Rascunho" e "Enviar para Análise" de novo. Pelo
   manual, só funciona antes de o repassador iniciar a análise.
