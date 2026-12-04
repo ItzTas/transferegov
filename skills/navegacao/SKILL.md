@@ -100,7 +100,8 @@ usuário.
 |---|---|
 | Consultar, pesquisar, abrir detalhamento | Livre. |
 | Incluir/Salvar/Salvar Rascunho | Siga o **modo de confirmação** combinado no início da tarefa (seção abaixo). **Exceção:** cada OPP (pagamento) tem o seu próprio "ok" antes de salvar (`transferegov:gestao-financeira`). |
-| **Disponibilizar**, **Enviar para Análise**, **Iniciar Análise**, **Encaminhar para Complementação**, **Concluir Análise**, aprovar/rejeitar, **Enviar ao Obrasgov**, **autorizar OPP** | **Sempre** pare e peça confirmação explícita, separada, para aquele item, mesmo com um "ok" geral. São ações que publicam, tramitam ou movem dinheiro, e várias não têm volta. "Faz rápido" ou "pode seguir" não autoriza. |
+| **Disponibilizar** (programa) | **Nunca clique.** Quem clica "Disponibilizar" e o "Sim" do AT008 é o usuário, nem com "ok" ou pedido direto. Deixe o programa salvo, peça que ele clique e espere ele avisar (`transferegov:programa-emenda`, passo 8). |
+| **Enviar para Análise**, **Iniciar Análise**, **Encaminhar para Complementação**, **Concluir Análise**, aprovar/rejeitar, **Enviar ao Obrasgov**, **autorizar OPP** | **Sempre** pare e peça confirmação explícita, separada, para aquele item, mesmo com um "ok" geral. São ações que publicam, tramitam ou movem dinheiro, e várias não têm volta. "Faz rápido" ou "pode seguir" não autoriza. |
 | Excluir, estornar, cancelar | Confirmação explícita, citando o item. |
 | Validação do sistema | Nunca contorne com `browser_evaluate` ou JS. Erro = corrija o dado ou pare e pergunte. |
 
@@ -142,9 +143,9 @@ chega tarde demais.
 - Toda gravação em Atos Preparatórios e Cadastro mostra um banner "(IN001) ... realizado(a) com
   sucesso!". Sem esse banner, **não** considere salvo. Na Gestão Financeira os sucessos vêm sem código:
   leia o texto e confira a situação na lista. Mensagens com código: procure em `erros.md`.
-- **Nem toda ação irreversível tem diálogo do sistema.** "Disponibilizar" mostra o AT008, mas "Enviar
-  para Análise" e "Estornar Envio" da proposta executam no primeiro clique. A confirmação com o usuário
-  é sempre do Claude, **antes** do clique; não conte com o sistema para perguntar.
+- **Nem toda ação irreversível tem diálogo do sistema.** "Disponibilizar" (que só o usuário clica) mostra
+  o AT008, mas "Enviar para Análise" e "Estornar Envio" da proposta executam no primeiro clique. A confirmação com o usuário
+  é sempre do agente, **antes** do clique; não conte com o sistema para perguntar.
 
 ## Erros comuns
 
